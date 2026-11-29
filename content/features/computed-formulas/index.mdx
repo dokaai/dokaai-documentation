@@ -1,5 +1,52 @@
 ---
-title: "Overview"
+title: "Computed formulas"
+description: "Find, build, and preview a calculation inside your notification template."
 ---
 
-Hello world.
+Computed formulas calculate values for your notifications using data already available in a template. Define the rule once; DokaAI calculates the result for each recipient.
+
+## 1. Find Computed Variables
+
+Open your channel template and expand **COMPUTED VARIABLES** in the right-hand panel. Look for **“Computed attributes are formula-backed variables available inside this template.”** Select **+** to add one.
+
+<figure className="mx-auto my-6 w-[59.832%] max-w-[440.64px]">
+
+![DokaAI template sidebar with the Computed Variables section and add attribute button.](/images/computed-formulas/dokaai-template-computed-variables.png)
+
+</figure>
+
+## 2. Open Edit formula
+
+Select the required input fields for this template first. Give the attribute a unique name using lowercase letters and single underscores, then save its name. From its actions menu, choose **Edit formula**. Type double braces to select available fields and write your calculation. Check for **Formula is valid**.
+
+<figure className="mx-auto my-6 w-full max-w-[794.88px]">
+
+![DokaAI computed formula editor with a valid FLOOR calculation for purchase reward points.](/images/computed-formulas/dokaai-computed-formula-editor.png)
+
+</figure>
+
+## 3. Choose a function
+
+Use **Formula Library** to browse or search for a function. Read its description, choose **Insert**, and replace its suggested inputs with your template’s fields. **Fields & Variables** lists the available inputs.
+
+<figure className="mx-auto my-6 w-full max-w-[794.88px]">
+
+![DokaAI Formula Library showing the FLOOR function, its description, and Insert button.](/images/computed-formulas/dokaai-formula-library-floor-function.png)
+
+</figure>
+
+## 4. Preview the result
+
+Switch to **Preview**, enter sample input values, and check the **live output**. Test typical values and the point where your rule changes before saving.
+
+<figure className="mx-auto my-6 w-full max-w-[794.88px]">
+
+![DokaAI computed formula preview calculating 14 reward points from an invoice total of 1450.](/images/computed-formulas/dokaai-formula-preview-reward-points.png)
+
+</figure>
+
+Choose **Save**, insert the computed attribute’s name in double braces in your message, then **Save Template**. Send a test notification to confirm the final message.
+
+A successful preview checks your sample data. Each recipient still needs valid inputs when the notification is prepared.
+
+See the separate [purchase rewards example](/features/computed-formulas/examples) for the business rule and customer message, or [troubleshoot a formula](/features/computed-formulas/formula-preview-and-validation).
