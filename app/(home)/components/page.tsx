@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Bell, Code2 } from 'lucide-react';
 import { ButtonPreview, SegmentedControlPreview } from '@/components/previews';
-import { Card, Image, Step, Steps, Callout, Tabs, Tab } from '@/components';
+import { Card, Image, Step, Steps, Callout, Tabs, Tab, Table } from '@/components';
 import FencedCodePreview from '@/components/previews/FencedCodePreview.mdx';
 import { getMDXComponents } from '@/components/mdx';
 import MarkdownPreview from '@/components/previews/MarkdownPreview.mdx';
@@ -45,6 +45,22 @@ export default function ComponentPreviewPage() {
         <section aria-labelledby="segmented-control" className="space-y-4">
           <h3 id="segmented-control" className="text-lg font-semibold">Segmented control</h3>
           <SegmentedControlPreview />
+        </section>
+
+        <section aria-labelledby="table" className="space-y-4">
+          <h3 id="table" className="text-lg font-semibold">Table from props</h3>
+          <div className="prose">
+            <Table
+              columns={[
+                { key: 'name', header: 'Name' },
+                { key: 'value', header: 'Value' },
+              ]}
+              rows={[
+                { name: 'Email', value: 'Hello world' },
+                { name: 'SMS', value: '100 messages' },
+              ]}
+            />
+          </div>
         </section>
 
         <section aria-labelledby="images" className="space-y-4">
@@ -103,7 +119,7 @@ export default function ComponentPreviewPage() {
         </section>
 
         <section aria-labelledby="markdown" className="space-y-4">
-          <h3 id="markdown" className="text-lg font-semibold">Headings and tables</h3>
+          <h3 id="markdown" className="text-lg font-semibold">Headings and text</h3>
           <div className="prose">
             <MarkdownPreview components={getMDXComponents()} />
           </div>

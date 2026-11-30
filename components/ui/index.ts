@@ -11,3 +11,5 @@ export { Image } from './image';
 export type { ImageProps } from './image';
 export { SegmentedControl } from './segmented-control';
 export type { SegmentedControlProps, SegmentedControlItem } from './segmented-control';
+export { Table } from './table';
+export type { TableProps, TableColumn } from './table';

@@ -13,6 +13,7 @@ components/
     index.ts                     # Owned components and direct Fumadocs exports
     button/                      # Button, ButtonLink, types, styles, tests, index
     card/                        # Card with inline props, styles, tests, index
+    table/                       # Table, types, colors, tests, index
     image/
       Image.tsx
       image.types.ts
@@ -33,7 +34,7 @@ components/
 
 ## Component boundaries
 
-Owned components keep styling in a colocated `*.styles.ts` file, including
+Visually customized components keep styling in a colocated `*.styles.ts` file, including
 variants, sizes, and state styles. Component files handle markup and behavior.
 Use separate types files for larger prop APIs; keep a simple inherited type like
 CardProps inline. Public components and types are exported through each folder's
@@ -47,6 +48,7 @@ variants. Keep standard documentation formatting with Markdown and Fumadocs.
 | --- | --- |
 | Button / ButtonLink | Action variants, sizes, icons, loading, disabled state, navigation styling |
 | Card | Content and linked cards, spacing, layout, brand hover and focus styling |
+| Table | Columns and rows rendered with the default Fumadocs table |
 | Image | Captions, alt text, sizing, optional zoom |
 | SegmentedControl | Controlled or uncontrolled selection, counts, disabled options, sizes and appearances |
 
@@ -66,6 +68,12 @@ import { Card, Steps, Step, Callout, Tabs, Tab } from '@/components';
 They are available in MDX without imports. Use frontmatter for page titles and
 descriptions, Markdown headings for sections, and Markdown tables for tabular
 data. The existing table renderer provides horizontal scrolling.
+
+Use Markdown tables for static authored content. Use the shared Table component
+when the content is already available as rows and columns. It does not replace
+the Markdown table renderer. It delegates to Fumadocs' default table component
+with only the documentation theme's color tokens applied from `table.styles.ts`. Like a
+Markdown table, it inherits the page's standard `prose` typography and layout.
 
 For related documentation, compose a heading and cards:
 
@@ -121,6 +129,23 @@ styling. It accepts `title`, `description`, `icon`, `href`, `external`, and chil
 Use ordinary layout containers for grids and spacing. Card supports `className`
 overrides.
 Keep linked cards free of nested links or buttons.
+
+## Table
+
+Pass only column definitions and row data:
+
+```tsx
+import { Table } from '@/components';
+
+<Table
+  columns={[{ key: 'name', header: 'Name' }, { key: 'value', header: 'Value' }]}
+  rows={[{ name: 'Email', value: 'Hello world' }]}
+/>
+```
+
+Each column key matches a row property. Rendering uses the default Fumadocs table
+with the documentation theme's color tokens only. There are no captions, cell formatters, or empty-state
+options.
 
 ## Image
 
