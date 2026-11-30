@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Table } from './index';
+import Link from 'next/link';
 import { Children, isValidElement, type ReactNode } from 'react';
 import type { TableColumn } from './index';
 
@@ -32,7 +33,7 @@ test('key-based cells preserve links, inline code, emphasis, and status elements
   const html = renderToStaticMarkup(<Table
     columns={[{ key: 'content', header: <code>Content</code> }]}
     rows={[
-      { content: <a href="/quickstart">Quickstart</a> },
+      { content: <Link href="/quickstart">Quickstart</Link> },
       { content: <code>customerId</code> },
       { content: <strong>Required</strong> },
       { content: <span role="status">Enabled</span> },
@@ -48,7 +49,7 @@ test('key-based cells preserve links, inline code, emphasis, and status elements
 test('renderers format object values and receive the entire row', () => {
   const html = renderToStaticMarkup(<Table
     columns={[
-      { key: 'details', header: 'Details', render: (row) => <a href={row.url}>{row.details.name}</a> },
+      { key: 'details', header: 'Details', render: (row) => <Link href={row.url}>{row.details.name}</Link> },
       { key: 'count', header: 'Count', render: (row) => row.count },
       { key: 'enabled', header: 'Enabled', render: (row) => row.enabled },
     ]}
