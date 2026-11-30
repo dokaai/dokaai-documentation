@@ -143,9 +143,30 @@ import { Table } from '@/components';
 />
 ```
 
-Each column key matches a row property. Rendering uses the default Fumadocs table
-with the documentation theme's color tokens only. There are no captions, cell formatters, or empty-state
-options.
+Each column key matches a row property. Cells can contain text, numbers, links,
+inline code, or other React content. Zero and boolean values remain visible;
+null and undefined render an empty cell. React escapes plain text automatically.
+
+For computed or formatted content, optionally provide a column renderer:
+
+```tsx
+<Table
+  columns={[
+    { key: 'name', header: 'Name', render: (row) => <a href={row.url}>{row.name}</a> },
+  ]}
+  rows={[{ id: 'overview', name: 'Overview', url: '/' }]}
+  rowKey={(row) => row.id}
+/>
+```
+
+Use `rowKey` with a unique, stable ID when rows can be reordered or inserted.
+Static tables can omit it. Object-valued properties require `render`; typed
+column definitions use `TableColumn<YourRow>[]`. Both plain values and renderer
+results preserve React elements. Use this component in MDX or server components;
+client components can also use it with locally defined render functions.
+
+Rendering retains the default Fumadocs table and documentation theme colors.
+There are no captions or empty-state options.
 
 ## Image
 
