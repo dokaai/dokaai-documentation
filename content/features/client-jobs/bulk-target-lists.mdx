@@ -15,13 +15,15 @@ The originating operation is the *parent job*. Its *child jobs* perform the list
 
 Review the parent result, then every linked list-addition job. A parent marked **Completed** can still have a queued, running, or failed child.
 
-<figure className="mx-auto my-6 w-full max-w-[562px]">
-
-![Completed query attempt linked to a Target List Job with a red failure indicator.](/images/client-jobs/dokaai-client-jobs-linked-target-list.png)
-
-<figcaption>A completed query and a failed list addition are separate results.</figcaption>
-
-</figure>
+<Image
+  src="/images/client-jobs/dokaai-client-jobs-linked-target-list.png"
+  alt="Completed query attempt linked to a Target List Job with a red failure indicator."
+  width={1124}
+  height={520}
+  sizes="(max-width: 562px) 100vw, 562px"
+  figureClassName="mx-auto w-full max-w-[562px]"
+  caption="A completed query and a failed list addition are separate results."
+/>
 
 ## 3. Confirm the audience
 
