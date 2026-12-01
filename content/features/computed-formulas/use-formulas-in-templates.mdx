@@ -1,6 +1,26 @@
 ---
-title: "Use Formulas in Templates"
-description: "Understand how computed formulas connect source attributes to the values used in notification templates."
+title: "Use formulas in messages"
+description: "Insert a computed result and verify the notification each recipient receives."
 ---
 
-Hello world.
+Insert the saved computed variable’s name in double braces where its result should appear. Keep the expression in the formula definition. Add any surrounding text, currency label, or unit in the message.
+
+<Image
+  src="/images/computed-formulas/dokaai-use-computed-formulas-in-messages.png"
+  alt="DokaAI message template using the loyalty_points variable, replaced with 14 reward points in the customer notification for a purchase of 1450 rupees."
+  width={1448}
+  height={1086}
+  loading="eager"
+  sizes="(max-width: 640px) 100vw, 298px"
+  className="mx-auto w-full max-w-[298.08px] sm:w-[40.5%]"
+  figureClassName="mx-auto w-full max-w-[736px]"
+  caption="Illustration: the computed variable becomes its calculated value in the message."
+/>
+
+1. Use the variable in the channel template where it was defined.
+2. Save the template and send a test to a destination you control.
+3. Compare the received message with the expected result, then repeat with different input values.
+
+Shared template values apply to the send. Use recipient-specific inputs when values vary between recipients. DokaAI resolves each recipient’s inputs before calculating the result.
+
+For missing results, check [formula preview and troubleshooting](/features/computed-formulas/formula-preview-and-validation). For sample message text, see [worked examples](/features/computed-formulas/examples).

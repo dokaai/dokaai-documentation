@@ -1,5 +1,32 @@
 ---
-title: "Basic Details and Job Types"
+title: "Job details and statuses"
+description: "Understand job types, categories, attempts, and the action to take for each status."
 ---
 
-Hello world.
+Open a row in **Job Status** to see what ran and how it ended. Use **Initiated by** and **Latest run** to distinguish similar operations.
+
+## Read the job type and category
+
+**Job Type** describes the work. Customer imports use `upload`; cohort execution uses `query`. **Job Category** identifies the affected area: **Customer Pool**, **Target List**, or **Cohort**. A target audience list is a selected group of customers you can use as recipients.
+
+An operation can create related jobs. For example, a CSV import saves customer records in a pool, then a child job adds the accepted customers to a target list. Review each stage separately.
+
+## Interpret the status
+
+| Status | Meaning and next action |
+| --- | --- |
+| **Queued** | Waiting to start. Refresh to check for progress. |
+| **In Progress** | Processing has started. Wait for a final result before using the outcome. |
+| **Completed** | This job has finished. Check linked target-list jobs and the resulting audience when applicable. |
+| **Partial Completed** | The operation recorded failures or stopped after partial processing. Inspect the failed rows and actual saved records; this status does not guarantee that any row succeeded. |
+| **Failed** | The job did not complete successfully. Review the error and current pool or list before repeating the operation. |
+
+## Review attempts and downloads
+
+**Job Attempts** shows recorded runs, their statuses, and processing durations. A duration describes that run; it is not an estimate for your next upload.
+
+Download the source or failed-row file when available. The details panel states that files are available for up to **five days**. An expired file does not by itself mean that the job failed.
+
+For a job that remains queued or in progress, refresh and confirm the project, filters, and latest run before starting the same operation again. Keep the job’s page link and any available error details when asking your team for help.
+
+See [recover a CSV upload](/features/client-jobs/uploading) or [check target-list additions](/features/client-jobs/bulk-target-lists).
