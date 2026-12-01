@@ -1,5 +1,32 @@
 ---
-title: "Bulk Additions to TAL"
+title: "Bulk additions to target lists"
+description: "Follow target-list jobs and confirm that imported or matched customers were added to the intended audience."
 ---
 
-Hello world.
+A target audience list groups customers for use as recipients. When a CSV import or cohort query feeds a list, DokaAI creates separate jobs to add those customers to it.
+
+## 1. Find the list-addition job
+
+Open **Job Status** and use **Job Category** to find **Target List** jobs. You can also open the originating import or query and look for a linked **Target List Job** in **Job details**.
+
+The originating operation is the *parent job*. Its *child jobs* perform the list additions. For an import, only accepted customer rows are passed to this stage.
+
+## 2. Check each stage
+
+Review the parent result, then every linked list-addition job. A parent marked **Completed** can still have a queued, running, or failed child.
+
+<figure className="mx-auto my-6 w-full max-w-[562px]">
+
+![Completed query attempt linked to a Target List Job with a red failure indicator.](/images/client-jobs/dokaai-client-jobs-linked-target-list.png)
+
+<figcaption>A completed query and a failed list addition are separate results.</figcaption>
+
+</figure>
+
+## 3. Confirm the audience
+
+Open **Customers → Target List**, select the intended list, and check that the expected customers are present before using it for notifications.
+
+If a job fails, inspect the list before repeating the operation. Additions happen in batches, so earlier additions may remain. For an import with rejected rows, fix those rows through the [CSV recovery flow](/features/client-jobs/uploading), then check any new list-addition jobs.
+
+For a query-driven audience, continue with [cohort query jobs](/features/client-jobs/cohort-query-jobs).

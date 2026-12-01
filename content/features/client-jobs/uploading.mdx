@@ -1,5 +1,44 @@
 ---
-title: "Uploading"
+title: "Upload customers and fix rejected rows"
+description: "Import a customer CSV, inspect its job result, and safely prepare rejected rows for another upload."
 ---
 
-Hello world.
+Use a CSV upload to add customer records to a pool. The import runs as a background job, so check its result before using the imported customers.
+
+## 1. Prepare and import the CSV
+
+Open **Customers → Customer Pool**, select the intended pool, then choose **Add customer → Upload CSV**. You need write access to that pool.
+
+In **Import CSV to add users**, choose **Download CSV template**. Keep its column names and provide a nonblank `uniqueCustomerId` for every customer. Custom attribute columns must use their defined field names and valid values for their types.
+
+<figure className="mx-auto my-6 w-full max-w-[600px]">
+
+![Import CSV to add users dialog with CSV requirements, Download CSV template, Choose file, and Import.](/images/client-jobs/dokaai-client-jobs-import-csv.png)
+
+</figure>
+
+Save the file as `.csv`, select **Choose file**, and choose **Import** once the file is ready. The dialog accepts CSV rather than an Excel workbook.
+
+## 2. Check the upload job
+
+Open **Job Status**, set **Job Category** to **Customer Pool**, and select the relevant upload. Check **Job Attempts** for its result.
+
+For **Completed**, confirm the expected customer records in the pool. For **Partial Completed** or **Failed**, inspect the available failure details. If the upload also adds customers to a target list, [check that separate job](/features/client-jobs/bulk-target-lists).
+
+## 3. Correct rejected rows
+
+Download the failed-row CSV when available, within the five-day file window. Read its error-code legend and the `reason` column to identify what each rejected row needs.
+
+| Error | What to check |
+| --- | --- |
+| `REQUIRED_FIELD` | Supply the missing `uniqueCustomerId`. |
+| `INVALID_PHONE_NUMBER` | Correct the phone number and its country calling code. |
+| `INVALID_COUNTRY_CODE` / `INVALID_TIME_ZONE` | Use a supported country code or time-zone identifier. |
+| `INVALID_NUMBER` / `INVALID_BOOLEAN` | Match the custom attribute’s type. Boolean values accept `yes`, `no`, `true`, `false`, `1`, or `0`, regardless of letter case. |
+| Date-related errors | Correct the date or date-time value to match the attribute’s requirements. |
+
+Copy the corrected customer rows into a **fresh CSV template**. Exclude the report’s error-code legend, separator line, and `reason` column. The downloaded error report is not a ready-to-import customer file.
+
+Upload the corrected rows to the same pool, then check the new job and customer records. If the entire file failed because the `uniqueCustomerId` header was missing, rebuild it from the template first.
+
+See [Example-1. Correct rejected account rows](/features/client-jobs/examples#example-1-correct-rejected-account-rows).

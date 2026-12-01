@@ -6,6 +6,7 @@
     "types",
     "uploading",
     "bulk-target-lists",
-    "cohort-query-jobs"
+    "cohort-query-jobs",
+    "examples"
   ]
 }
