@@ -1,0 +1,52 @@
+---
+title: "Examples"
+description: "Configure launch announcements, fixed reminders, weekly updates, and monthly billing notices with Scheduler."
+---
+
+These examples show how business timing maps to Scheduler settings. Dates are illustrative; choose future dates for your own campaign. Configure recipients and message content separately in the handler.
+
+## Example-1. Send a launch announcement
+
+**Business rule:** Send one launch announcement on 15 January 2027 at 10:30 AM in the campaign's selected time zone.
+
+In **Schedule**, choose the campaign time zone and **One time**. Set **Select date** to 15 January 2027 and **Select time** to **10:30 AM**, then save.
+
+**Expected configuration:** One scheduled run at the selected date and time. This suits an announcement that does not need a repeat rule.
+
+## Example-2. Send a fixed reminder sequence
+
+**Business rule:** Remind a workshop audience on 18 January 2027 at 9:15 AM and again on 20 January 2027 at 4:45 PM, using one campaign time zone.
+
+Choose **Multiple dates** and enter the first date and time. Select **Add more** and enter the second.
+
+| Entry | Select date | Select time |
+| --- | --- | --- |
+| First reminder | 18 January 2027 | 09:15 AM |
+| Final reminder | 20 January 2027 | 04:45 PM |
+
+Review both entry headings and save. **Expected configuration:** Two fixed runs with different times. If a planned date becomes unavailable, edit that entry and save the revised list.
+
+## Example-3. Run weekday updates at different times
+
+**Business rule:** Run updates every Monday and Thursday at 9:15 AM and 4:45 PM from 4 January through 29 January 2027, in the team's selected time zone.
+
+Choose **Recurring**, set **Start date** to 4 January 2027, and choose **Campaign End → End date** with 29 January 2027. Set **Repeat Frequency** to **Weekly** and **Repeat Interval (After Every)** to `1`.
+
+| Entry | Weekdays | At minute | Time past hours (24 hrs. format) |
+| --- | --- | --- | --- |
+| Morning update | Monday, Thursday | 15 | 09:00 |
+| Afternoon update | Monday, Thursday | 45 | 16:00 |
+
+Complete the morning entry, then select **Add more** for the afternoon entry. Review each **Schedule summary** and save.
+
+**Expected configuration:** Two run times on each selected weekday in the campaign window. Separate entries are needed because the minute value differs. Selecting both hours in the first entry would apply minute `15` to both hours.
+
+## Example-4. Schedule a monthly billing notice
+
+**Business rule:** Run a billing notice on the 5th of every month at 10:20 AM, starting 1 January 2027, with no planned end date.
+
+Choose **Recurring**, set **Start date** to 1 January 2027, and select **Never end**. Set **Repeat Frequency** to **Monthly**, **Repeat Interval (After Every)** to `1`, and choose date `5`. Enter **At minute** as `20` and select **10:00** under **Time past hours (24 hrs. format)**.
+
+Review the summary and save. **Expected configuration:** A monthly pattern for day 5 at 10:20 AM in the selected time zone. Day 5 exists in every month, so this example avoids dates such as the 31st that are absent in shorter months.
+
+Return to the [overview](/features/scheduler) for the setup journey, or review [time zones and exclusions](/features/scheduler/timezones-and-exclusions) before applying these patterns.

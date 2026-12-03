@@ -3,4 +3,38 @@ title: "Recurring Schedules"
 description: "Explore daily, weekly, and monthly recurrence options and the start and end settings used when configuring a notification schedule."
 ---
 
-Hello world.
+Use a recurring schedule for notifications that follow a daily, weekly, or monthly pattern. Define the campaign window, then choose the days and times within that pattern.
+
+## 1. Set the campaign window
+
+Open the handler's **Schedule** step, choose **Select time zone**, and select **Recurring**. Set the **Start date**.
+
+Under **Campaign End**, select **Never end** for a schedule without an end date, or **End date** and choose the final date. Selecting a campaign end option enables the repeat-frequency controls.
+
+## 2. Choose how often to repeat
+
+Set **Repeat Frequency** to **Daily**, **Weekly**, or **Monthly**. Enter a positive whole number in **Repeat Interval (After Every)** to enable the schedule entries.
+
+| Frequency | Interval means | Additional selection |
+| --- | --- | --- |
+| **Daily** | Repeat every specified number of days. | Hours and minute. |
+| **Weekly** | Repeat every specified number of weeks. | Weekdays, hours, and minute. |
+| **Monthly** | Repeat every specified number of months. | Calendar dates, hours, and minute. |
+
+For a weekly pattern, choose weekdays from the day selector. For a monthly pattern, choose numbered dates from 1–31. Use dates that exist in every intended month when you need a consistent monthly date.
+
+## 3. Set the run times
+
+In each entry, enter **At minute**, then select one or more hours under **Time past hours (24 hrs. format)**. The minute applies to every selected hour in that entry. Read the **Schedule summary** to check the interval, days, hours, and minute together.
+
+Select **Add more** when you need another entry with a different minute or day selection. Complete the current entries first; weekly and monthly entries also require a day selection before **Add more** becomes available.
+
+To remove an extra entry, use its delete icon and confirm **Delete**. At least one entry remains.
+
+## 4. Review and save
+
+Check the campaign dates, repeat interval, selected days, time zone, and each **Schedule summary**. Use the save icon at the bottom of the editor and wait for the success message. Reopen the step to review the saved settings.
+
+Changing a configured **Repeat Frequency** prompts you to confirm that the current selection will be lost. Choose **Cancel** to retain it or **Yes, Proceed** to configure the new pattern.
+
+See the [weekly and monthly examples](/features/scheduler/examples), or review [time zones and exclusion availability](/features/scheduler/timezones-and-exclusions).
