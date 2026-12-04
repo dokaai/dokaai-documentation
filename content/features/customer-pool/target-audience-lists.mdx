@@ -1,5 +1,40 @@
 ---
-title: "Target Audience Lists"
+title: "Target audience lists"
+description: "Create a target list, add customers from its assigned pool, and verify membership before using the audience."
 ---
 
-Hello world.
+A target audience list holds an explicit set of customers from one pool. Use it for a selected group, such as launch participants, or to collect the results of an import or query.
+
+## 1. Create the list
+
+Open **Customers → Target List** and select **Create Target List**. Enter a **Target List name**, add a description if useful, and select the **Customer pool**. Choose **Create**, then open the list.
+
+<Image
+  src="/images/customer-pool/dokaai-customer-pool-create-list.png"
+  alt="Create new target list dialog with Target List name, Description, Customer pool, and Create."
+  width={1200}
+  height={1050}
+  sizes="(max-width: 600px) 100vw, 600px"
+  figureClassName="mx-auto w-full max-w-[600px]"
+/>
+
+Check the assigned pool shown above the customer table. Existing customers must be active members of that pool to be added.
+
+## 2. Add customers
+
+Open **Add customer** and choose the route that fits your data:
+
+| Option | What to do |
+| --- | --- |
+| **From customer pool** | Search existing customers, select their row checkboxes, then choose **Review and add**. Check the selected records and choose **Submit**. |
+| **Input form** | Enter a new customer's details and save. Confirm the record appears in both the pool and the list. |
+| **Upload CSV** | Use the downloaded template to import customer records. Check the upload and list-addition jobs. |
+| **Cohort query** | Build conditions against the assigned pool. Review **Summary** and **Sample Data**, then select **Execute** to add matches. |
+
+## 3. Confirm the members
+
+Review the list's customer table and use **Search customers** to find expected records. For imports and query runs, open **Job Status** and check both the originating job and its linked **Target List Job** records. A completed parent job can still have unfinished or failed list additions.
+
+Query runs add matching customers to the existing list. They do not clear earlier members or remove customers whose attributes later stop matching. Review current membership before repeating a failed operation or using the list as a notification audience.
+
+For details, see [bulk additions and recovery](/features/client-jobs/bulk-target-lists), [cohort query jobs](/features/client-jobs/cohort-query-jobs), and the separate [worked examples](/features/customer-pool/examples).
