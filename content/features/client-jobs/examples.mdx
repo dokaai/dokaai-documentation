@@ -1,0 +1,42 @@
+---
+title: "Client job examples"
+description: "Recover rejected CSV rows and follow a cohort query through its target-list jobs."
+---
+
+These fictional examples show how to interpret job results and verify the customers in your pool or target list.
+
+## Example-1. Correct rejected account rows
+
+A team wants to import three business accounts into a customer pool. Each needs a nonblank `uniqueCustomerId`; `name` is optional. Prepare this CSV:
+
+```csv
+uniqueCustomerId,name
+account-001,Demo Account A
+,Demo Account B
+account-003,Demo Account C
+```
+
+Upload the file to the intended pool and open its job in **Job Status**. Assuming the two valid records save without another error, the expected outcome is **two accepted rows and one rejected row**, with a **Partial Completed** status. The missing ID produces `REQUIRED_FIELD`.
+
+Download the failed-row file when available and read its error-code legend and `reason` column. Give Demo Account B its correct ID, such as `account-002`. Copy the corrected customer row into a fresh CSV using the original upload headers. Leave out the report's legend and `reason` column.
+
+Upload the corrected file to the same pool, then check the new job and pool records. The expected result is all three accounts present. Always inspect failures before deciding what to upload again.
+
+## Example-2. Build a renewal audience from a cohort query
+
+A team needs Business-plan accounts renewing within 30 days. The example pool has a text attribute `plan` and a numeric attribute `days_to_renewal`, measured in days.
+
+Combine three conditions with **AND**: `plan` equals `Business`, and `days_to_renewal` is at least `0` and at most `30`.
+
+| Fictional account | Plan | Days to renewal | Matches? |
+| --- | --- | --- | --- |
+| account-101 | Business | 0 | Yes |
+| account-102 | Business | 30 | Yes |
+| account-103 | Business | 31 | No |
+| account-104 | Starter | 15 | No |
+
+Run the query for the intended target audience list. These inputs produce **two matches**. The query creates child jobs that add matching customers to the list.
+
+Check those child jobs even when the parent query shows **Completed**. Confirm that both matching accounts appear in the target list before using that audience. If a child job fails, inspect it and the list's current membership before repeating the operation.
+
+See [upload recovery](/features/client-jobs/uploading) and [cohort query jobs](/features/client-jobs/cohort-query-jobs) for the full journeys.

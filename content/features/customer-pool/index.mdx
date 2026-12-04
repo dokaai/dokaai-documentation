@@ -1,5 +1,41 @@
 ---
-title: "Overview"
+title: "Customer Pool"
+description: "Add customers to your pool, select audiences with cohorts or target lists, and check that they are ready to use."
 ---
 
-Hello world.
+Customer Pool brings your customer records and notification audiences together. Add customers to a pool, then use a cohort or target audience list to choose who a notification should reach.
+
+## 1. Open your customer pool
+
+In your project, open **Customers → Customer Pool** under **Nudge Service**. Select the intended pool tab before adding or updating records. Shared pools can also appear here, subject to your access.
+
+<Image
+  src="/images/customer-pool/dokaai-customer-pool-navigation.png"
+  alt="Customers navigation showing Customer Pool, Target List, Customer Cohort, and Shared Pools."
+  width={472}
+  height={448}
+  loading="eager"
+  sizes="(max-width: 236px) 100vw, 236px"
+  figureClassName="mx-auto w-full max-w-[236px]"
+/>
+
+## 2. Add your customers
+
+Choose **Add customer → Input form** for one customer, or **Upload CSV** for a file. Each customer needs a **Unique Customer ID**. Include the contact details needed for your notification channels and any custom attributes used to select or personalize messages.
+
+Save the form, or follow the import in **Job Status**, then confirm the records in the pool. See [add and manage customers](/features/customer-pool/pools) for the full steps.
+
+## 3. Choose how to build the audience
+
+| Use | When you need |
+| --- | --- |
+| [Customer Cohort](/features/customer-pool/cohorts) | Saved rules that select matching customers when a notification is processed. |
+| [Target List](/features/customer-pool/target-audience-lists) | An explicit set of customers, added by selection, import, or a query run. |
+
+A cohort stores selection rules. A target list stores membership: running a query to populate it adds matches without keeping the list synchronized with later attribute changes.
+
+## 4. Check the audience before using it
+
+For a cohort, inspect **Summary** and **Sample Data**, then **Save** the rules. For a target list, review its members and any import or query jobs before using it as a notification audience. Matching an audience does not guarantee delivery; contact details and customer preferences still matter.
+
+Continue with the separate [worked examples](/features/customer-pool/examples) or [background-job checks](/features/client-jobs).

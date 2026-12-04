@@ -1,5 +1,24 @@
 ---
-title: "Cohort Query Jobs"
+title: "Cohort query jobs"
+description: "Check a cohort query, follow its child jobs, and verify the resulting target audience."
 ---
 
-Hello world.
+A cohort query selects customers who match a set of conditions. When you run it for a target list, DokaAI evaluates customers in that list’s assigned pool and creates jobs to add the matches.
+
+## 1. Find the query run
+
+After running the query for your target list, open **Job Status**. Set **Job Category** to **Cohort**, then open the relevant row. Check **Latest run** and **Initiated by** to confirm the run you are reviewing.
+
+## 2. Follow the list additions
+
+Review **Job Attempts** and the linked **Target List Job** records. The query can show **Completed** after it has handed matching customers to those jobs. Wait for the list additions to finish before treating the audience as ready.
+
+If no customers match, the query can finish without creating a list-addition job. Check the query conditions and assigned pool before running it again.
+
+## 3. Verify the result
+
+Open **Customers → Target List** and confirm that the expected customers appear. Review the query and child results together: a successful selection does not guarantee that the matches were successfully added.
+
+For a failed child job, inspect its details and the list’s current members before repeating the operation. Some earlier additions may already be present.
+
+See [Example-2. Build a renewal audience from a cohort query](/features/client-jobs/examples#example-2-build-a-renewal-audience-from-a-cohort-query) for a realistic rule and expected matches, or [bulk additions to target lists](/features/client-jobs/bulk-target-lists) for the parent-and-child walkthrough.

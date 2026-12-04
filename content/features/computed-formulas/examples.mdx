@@ -1,0 +1,76 @@
+---
+title: "Computed formula examples"
+description: "Calculate purchase rewards and conditional order discounts for customer notifications."
+---
+
+## Example-1. Purchase reward points [#1-purchase-reward-points]
+
+A store wants its order confirmation to show the points earned on a purchase. For this example, its reward rule is **one point for every ₹100 spent, rounded down**.
+
+### Calculate reward points
+
+Select the **Number** field `invoice_total`, with the amount in rupees. Name the computed attribute **`loyalty_points`** and insert the field from the editor:
+
+```text
+FLOOR({{invoice_total}} / 100, 1)
+```
+
+For an invoice of **₹1450**, the formula divides by 100 and rounds 14.5 down to **14 points**.
+
+| Invoice total | Expected points |
+| --- | --- |
+| 99 | 0 |
+| 100 | 1 |
+| 1450 | 14 |
+| 1500 | 15 |
+
+### Use it in the notification
+
+```text
+Thanks for shopping! You earned {{loyalty_points}} reward points on this order.
+```
+
+For ₹1450, the customer sees: **Thanks for shopping! You earned 14 reward points on this order.**
+
+Preview the boundary values above, then save and test the complete notification. Each recipient needs a valid `invoice_total` at send time.
+
+## Example-2. Tiered order discount with IF [#2-tiered-order-discount-with-if]
+
+For this store promotion, orders from **₹2,000 to below ₹5,000 get 10% off**. Orders from **₹5,000 get 15% off, capped at ₹1,000**. Smaller orders get no discount.
+
+### Calculate the discount
+
+Use the **Number** field `order_subtotal` for the amount before discount, in rupees. Name the computed attribute **`order_discount`**:
+
+```text
+IF(
+  {{order_subtotal}} >= 5000,
+  MIN(ROUND({{order_subtotal}} * 0.15, 2), 1000),
+  IF(
+    {{order_subtotal}} >= 2000,
+    ROUND({{order_subtotal}} * 0.10, 2),
+    0
+  )
+)
+```
+
+`IF` chooses a result based on a condition. The outer `IF` checks the higher tier; the nested `IF` handles the lower tier. `ROUND` rounds to two decimal places, and `MIN` enforces the cap.
+
+| Order subtotal (₹) | Computed discount (₹) |
+| --- | --- |
+| 1999 | 0 |
+| 2000 | 200 |
+| 2345.67 | 234.57 |
+| 4999 | 499.9 |
+| 5000 | 750 |
+| 7000 | 1000 |
+
+### Use it in the notification
+
+```text
+Order discount: ₹{{order_discount}}.
+```
+
+For a **₹7,000** order, the customer sees: **Order discount: ₹1000.** The cap reduces the calculated ₹1,050 discount to ₹1,000.
+
+Preview each tier boundary and the cap before sending a test. Provide a valid, non-negative `order_subtotal` for every recipient.
