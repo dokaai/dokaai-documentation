@@ -1,5 +1,39 @@
 ---
-title: "Pools"
+title: "Add and manage customers"
+description: "Select a customer pool, add records with the input form or CSV import, and verify saved customer details."
 ---
 
-Hello world.
+A pool holds customer identities, contact details, and custom attributes. A project can own one pool; shared pools may also be available. Use cohorts and target lists to organize audiences within a pool.
+
+## 1. Select the pool
+
+Open **Customers → Customer Pool** and select its tab. Check that you have write access before adding or editing customers. Use **Custom Attribute** when you need to define an additional field, such as a plan or renewal date.
+
+## 2. Add one customer
+
+Choose **Add customer → Input form**. Enter a **Unique Customer ID** that identifies the customer in your own system; it must be unique within this pool. Add the relevant **Name**, **Phone number**, **Email**, **Country (ISO Code)**, and **Time Zone** values.
+
+Expand **Custom Properties/Attribute** to enter values for your configured fields. Supply contact details for the channels you intend to use.
+
+<Image
+  src="/images/customer-pool/dokaai-customer-pool-add-customer.png"
+  alt="Add Customer form with required Unique Customer ID, profile fields, custom attributes, Add, and Save & Add another."
+  width={1680}
+  height={1724}
+  sizes="(max-width: 736px) 100vw, 736px"
+  figureClassName="mx-auto w-full max-w-[736px]"
+/>
+
+Select **Add** to save, or **Save & Add another** to continue entering customers. Correct any validation errors, then search for the saved customer to confirm the result.
+
+## 3. Import several customers
+
+Choose **Add customer → Upload CSV**. In **Import CSV to add users**, download the CSV template, keep its column names, and provide `uniqueCustomerId` for every row. Select **Choose file**, then **Import**.
+
+Open **Job Status** to check completion. An import can accept some rows and reject others; inspect the failed-row report before retrying. Follow [CSV upload and recovery](/features/client-jobs/uploading) for file preparation and error handling.
+
+## 4. Find and update a customer
+
+Use **Search Customers across pools** and its field selector to locate a record. Open the customer's **Unique Customer ID** to inspect its details. To make a change, open the row's actions menu and select **Edit**. Verify the pool and identity, change the relevant fields, then select **Update** and check the saved values.
+
+Continue with [cohorts](/features/customer-pool/cohorts) for rule-based selection or [target audience lists](/features/customer-pool/target-audience-lists) for explicit membership.
