@@ -3,4 +3,30 @@ title: "One-Time and Multiple-Date Schedules"
 description: "Configure fixed-date notification schedules using a single execution time or multiple selected dates."
 ---
 
-Hello world.
+Use fixed dates when you already know when each notification should run. Choose **One time** for a single run or **Multiple dates** for a list whose entries can have different times.
+
+## Schedule one run
+
+1. Open the handler's **Schedule** step and choose **Select time zone**.
+2. Under **Choose occurrence type**, select **One time**.
+3. Set **Select date**, then enter the hour and minute under **Select time**. Use the 12-hour clock and choose **AM** or **PM**.
+4. Review the date, time, and time zone. Use the save icon at the bottom of the editor and wait for the success message.
+
+Enter both time fields, including `00` for a run on the hour. Use hours 1–12 and minutes 0–59; the form shows errors for missing or out-of-range time values. For noon choose **12:00 PM**; for midnight choose **12:00 AM**.
+
+## Schedule several runs
+
+1. Choose the time zone and select **Multiple dates**.
+2. Expand the first entry. Set **Select date** and **Select time**, including **AM** or **PM**.
+3. Select **Add more** after completing the entry, then configure the next date and time. Repeat for each planned run.
+4. Review the date and time in each entry's heading, then use the save icon and wait for confirmation.
+
+All entries share the time zone selected at the top. **Add more** remains disabled while an existing entry has incomplete time fields or a recorded validation error.
+
+To change a run, expand its entry and edit the fields. To remove one, select its delete icon and confirm **Delete**. The final remaining entry cannot be deleted. Save after editing the list.
+
+## Choose the right pattern
+
+Use **Multiple dates** when dates are irregular or you need to list only approved dates. For a pattern that repeats daily, weekly, or monthly, use [Recurring schedules](/features/scheduler/recurring-schedules).
+
+See [Scheduler examples](/features/scheduler/examples) for a launch announcement and a fixed reminder sequence.

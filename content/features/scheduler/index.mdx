@@ -1,5 +1,34 @@
 ---
 title: "Overview"
+description: "Set notification timing with one-time, multiple-date, or recurring schedules in your notification handler."
 ---
 
-Hello world.
+Use Scheduler to choose when a notification handler runs. Set a single date, several specific dates, or a repeating pattern in one selected time zone.
+
+## 1. Open the schedule
+
+Open your notification handler in the project and select **Schedule**. This step appears for scheduled handlers; real-time handlers do not show it.
+
+The schedule controls timing. Configure the handler's recipients, channels, and templates in their respective steps before completing the setup.
+
+## 2. Choose the timing
+
+Under **Schedule configurations**, choose **Select time zone**, then select an option under **Choose occurrence type**.
+
+| Occurrence type | Use it when | What you configure |
+| --- | --- | --- |
+| **One time** | You need one planned run. | One date and time. |
+| **Multiple dates** | You have a fixed list of runs. | A separate date and time for each entry. |
+| **Recurring** | You need a repeating pattern. | Start date, campaign end, repeat interval, days, and times. |
+
+Follow the [fixed-date guide](/features/scheduler/one-time-and-multiple-date-schedules) or the [recurring guide](/features/scheduler/recurring-schedules) to enter the details.
+
+## 3. Review and save
+
+Check the time zone and every date or repeat rule. Multiple-date entries show their configured date and time in the collapsed heading; recurring entries include a **Schedule summary**.
+
+Use the save icon at the bottom of the handler editor and wait for the success message. Reopen **Schedule** to review the saved configuration. If saving reports an error, correct it and save again.
+
+Changing a configured occurrence type prompts you to confirm that its selected data will be lost. Choose **Cancel** to keep editing or **Yes, Proceed** to replace the configuration.
+
+See [time zones and exclusions](/features/scheduler/timezones-and-exclusions) before planning across regions, or use the [examples](/features/scheduler/examples) to match a business schedule.
