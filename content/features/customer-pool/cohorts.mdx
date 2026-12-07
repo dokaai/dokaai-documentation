@@ -1,5 +1,48 @@
 ---
 title: "Cohorts"
+description: "Create a customer cohort, combine attribute rules, preview matching customers, and save the selection."
 ---
 
-Hello world.
+A cohort is a saved set of rules for selecting customers from one pool. When used as a notification audience, its saved rules are evaluated against the current active customers in that pool.
+
+## 1. Create the cohort
+
+Open **Customers → Customer Cohort** and select **Create Cohort**. Enter a **Cohort name**, add a description if useful, and choose the **Customer pool**. Select **Create**, then open the cohort to configure its query.
+
+<Image
+  src="/images/customer-pool/dokaai-customer-pool-create-cohort.png"
+  alt="Create new cohort dialog with Cohort name, Description, Customer pool, and Create."
+  width={1200}
+  height={1050}
+  sizes="(max-width: 600px) 100vw, 600px"
+  figureClassName="mx-auto w-full max-w-[600px]"
+/>
+
+Creating the cohort does not define its audience yet. Add and save its rules before using it.
+
+## 2. Build the rules
+
+In **Query builder**, use **+ Rule** to choose an attribute, comparison, and value. Choose **AND** when every condition must match, or **OR** when any condition can match. Use **+ Group** to combine a set of alternatives inside a larger rule.
+
+<Image
+  src="/images/customer-pool/dokaai-customer-pool-query-builder.png"
+  alt="Cohort query controls showing AND, + Rule, + Group, and a Name contains comparison."
+  width={1380}
+  height={222}
+  sizes="(max-width: 690px) 100vw, 690px"
+  figureClassName="mx-auto w-full max-w-[690px]"
+/>
+
+Select **Custom attribute** if the pool needs another field. Match each condition to the field's type and units; a numeric days-to-renewal field, for example, needs current values from your application.
+
+## 3. Preview and save
+
+Open **QUERY CONSOLE**. Read **Summary** to check the rule, then choose **Sample Data → Fetch sample data** to inspect up to 20 matching rows. The sample helps verify your selection; it is not a complete audience export or a delivery count.
+
+Select **Save** after reviewing changes. Previewing does not save the query. Reopen an existing cohort to edit its conditions and repeat the preview-and-save step.
+
+## 4. Use the saved selection
+
+Use the cohort when the notification audience should follow the saved rules. If you instead populate a [target list](/features/customer-pool/target-audience-lists) with a query, that operation adds members to the list and does not establish automatic synchronization.
+
+See [Example-2. Find Business or Enterprise accounts renewing soon](/features/customer-pool/examples#example-2-find-business-or-enterprise-accounts-renewing-soon) for a grouped business rule and boundary cases.
