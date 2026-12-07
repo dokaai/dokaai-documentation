@@ -114,7 +114,6 @@ html > body[data-scroll-locked] {
 }
 
 #nd-page.dokaai-api-page {
-  grid-column: 3 / 5;
   width: 100%;
   margin-inline: 0;
 }
