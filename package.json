@@ -16,7 +16,7 @@
     "dokaai-openapi-spec": "^0.1.23",
     "fumadocs-core": "16.19.7",
     "fumadocs-mdx": "14.3.1",
-    "fumadocs-openapi": "11.0.2",
+    "fumadocs-openapi": "12.6.11",
     "fumadocs-ui": "16.19.7",
     "lucide-react": "^1.84.0",
     "next": "16.4.6",
