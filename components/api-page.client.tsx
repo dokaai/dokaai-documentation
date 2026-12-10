@@ -3,7 +3,7 @@
 import {
   DefaultResultDisplay,
   type ResultDisplayProps,
-} from 'fumadocs-openapi/playground/client';
+} from 'fumadocs-openapi/ui/playground/client';
 import { createOpenAPIPage } from 'fumadocs-openapi/ui';
 import { DynamicCodeBlock } from 'fumadocs-ui/components/dynamic-codeblock';
 import { buttonVariants } from 'fumadocs-ui/components/ui/button';
