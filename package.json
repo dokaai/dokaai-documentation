@@ -13,7 +13,7 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "dokaai-openapi-spec": "^0.1.23",
+    "dokaai-openapi-spec": "^0.1.24",
     "fumadocs-core": "16.19.7",
     "fumadocs-mdx": "14.3.1",
     "fumadocs-openapi": "11.0.2",
