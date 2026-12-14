@@ -1,5 +1,35 @@
 ---
 title: "Default Integrations and Switching"
+description: "Review organization defaults and handler selections before changing which provider handles a channel."
 ---
 
-Hello world.
+A default integration is selected per channel in an organization. Handler channel configuration can also name integrations explicitly, so changing a default does not replace every handler's configured provider list.
+
+## Review routing before switching
+
+Check the current default and the integrations selected on the affected handlers. Delivery resolves active integrations for the channel: configured handler integrations retain their configured order, while other active organization integrations are available as fallback candidates, with the default ordered first.
+
+<Image
+  src="/images/notification-provider-integration/dokaai-provider-default-integrations.png"
+  alt="Organization integration list showing SMS and Email integrations with green D default markers."
+  width={1682}
+  height={1100}
+  sizes="(max-width: 736px) 100vw, 736px"
+  figureClassName="mx-auto w-full max-w-[736px]"
+/>
+
+A fallback candidate is not a promise that every failure will be retried through another provider. The outcome depends on the delivery error and available integrations; inspect the event result when troubleshooting.
+
+## Switch the default
+
+1. Create and [validate the replacement integration](/features/notification-provider-integration/validation-and-testing) for the same channel.
+2. Select the active replacement as the organization's default for that channel.
+3. Reopen the integration list and confirm the default selection.
+4. Review handler channel selections separately. Update an explicit provider selection when that handler should move to the replacement.
+5. Trigger a controlled notification and inspect its [channel results](/features/events/execution-and-channel-results).
+
+Keep a working integration available during the change. If the replacement fails, restore the previous default or handler selection and verify again before broadening the audience.
+
+## Example-1. Move email delivery to a new account
+
+Create `Customer updates email v2` with the new account credentials and validate it with your team's test mailbox. Make it the email default, then update handlers that explicitly select the previous integration. The expected result is a successful controlled send through the intended account; changing the default alone does not prove every handler has moved.
