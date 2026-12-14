@@ -143,6 +143,9 @@ export async function generateDocsMetadata(props: {
   return {
     title: page.data.title,
     description: page.data.description,
+    alternates: {
+      canonical: withBasePath(page.url),
+    },
     openGraph: {
       images: getPageImage(page).url,
     },
