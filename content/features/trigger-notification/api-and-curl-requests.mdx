@@ -1,6 +1,44 @@
 ---
-title: "API and cURL Requests"
-description: "Understand the trigger API request and the copyable cURL example, including server-side credential placeholders and request data."
+title: "Trigger API and cURL Requests"
+description: "Trigger a configured notification from a server-side application using client credentials and inspect the queued execution response."
 ---
 
-Hello world.
+Call the trigger API from a trusted server with credentials authorized for the intended project. Keep the client secret out of browser code, mobile bundles, source control, and logs.
+
+## Prepare the request
+
+Use the configured project and handler identifiers, plus a validated or live handler for a test request. Its email channel needs a published template and a working provider integration for the example below.
+
+Set `DOKAAI_CLIENT_KEY`, `DOKAAI_CLIENT_SECRET`, `DOKAAI_PROJECT_ID`, and `DOKAAI_HANDLER_ID` in your server environment or secret manager. Store this body as `trigger.json`, replacing the sample address with a destination you control:
+
+```json
+{
+  "mode": "test",
+  "idempotencyKey": "demo-order-1042-email-test",
+  "enabledOnlyChannels": ["email"],
+  "recipients": [{ "emailId": "test-recipient@example.com" }]
+}
+```
+
+Add required template data from the [payload guide](/features/trigger-notification/payload-and-overrides) if your published template needs it.
+
+## Submit from your server
+
+```bash
+curl --fail-with-body --request POST \
+  "https://api.dokaai.com/v1/dokaai/nudge/projects/${DOKAAI_PROJECT_ID}/notification-handlers/${DOKAAI_HANDLER_ID}/trigger" \
+  --header "Content-Type: application/json" \
+  --header "x-client-key: ${DOKAAI_CLIENT_KEY}" \
+  --header "x-client-secret: ${DOKAAI_CLIENT_SECRET}" \
+  --data-binary @trigger.json
+```
+
+Do not enable command tracing or publish verbose request logs containing these headers. See the [Trigger Notification Handler API reference](/api-reference/notification-handlers/trigger-notification-handler) for the current request schema.
+
+## Interpret the result
+
+A successful response contains queued execution information, including the idempotency key. Acceptance does not confirm delivery; inspect [notification events](/features/events) for recipient and channel results.
+
+Provide a stable idempotency key for retries of the same application event. A new key identifies a new execution attempt; the key is not a promise of exactly-once delivery. If a network error leaves the outcome unclear, inspect the existing execution before initiating another send.
+
+Correct validation, authorization, or handler-state failures before retrying. Move the handler to live state and change `mode` to `live` only after a controlled test succeeds.

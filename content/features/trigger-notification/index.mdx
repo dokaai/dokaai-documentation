@@ -1,5 +1,36 @@
 ---
-title: "Overview"
+title: "Trigger Notifications"
+description: "Run a configured handler with a saved audience or request-specific recipients and inspect the resulting notification event."
 ---
 
-Hello world.
+Triggering starts an execution of a configured notification handler. Use it when your application has an event to communicate, such as a completed order or a delivery update.
+
+## 1. Prepare the handler
+
+Confirm the project, customer pool, recipients, preference settings, and published channel templates. A test trigger requires a `validated` or `live` handler; a live trigger requires `live` status. Draft handlers cannot be triggered.
+
+## 2. Select the audience and data
+
+Use the handler's saved cohort or target list when it already identifies the intended audience. For a request-specific audience, provide either explicit `recipients` or `recipientCriteria`, never both.
+
+Supply the template values needed for this execution. Limit the configured channels with `enabledOnlyChannels` when appropriate. See [payload and overrides](/features/trigger-notification/payload-and-overrides).
+
+<Image
+  src="/images/trigger-notification/dokaai-test-handler-configuration.png"
+  alt="Test Handler setup with Email and SMS selected, a target audience list, and fields for template attribute values."
+  caption="Review the selected channels, audience, and template values before testing."
+  width={1680}
+  height={1800}
+  sizes="(max-width: 600px) 100vw, 600px"
+  figureClassName="mx-auto w-full max-w-[600px]"
+/>
+
+## 3. Send a controlled test
+
+Use `mode: "test"` and recipients you control. Test mode follows notification processing and can send messages; it is not a preview-only operation. Review the received message and [notification event](/features/events).
+
+## 4. Send live and inspect the outcome
+
+After validation, put the handler in live state and use `mode: "live"`. A successful trigger response means the execution was queued. It does not mean all recipients passed preferences and policy checks or that every provider delivered the message.
+
+Keep the returned idempotency key with your application's event record. Inspect channel results before retrying an uncertain send. See [API and cURL requests](/features/trigger-notification/api-and-curl-requests) for a server-side request example.
