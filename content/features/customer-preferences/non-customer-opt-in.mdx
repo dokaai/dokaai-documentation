@@ -1,5 +1,30 @@
 ---
-title: "Opt-in for Non-customers"
+title: "Register a Subscriber Before Saving Preferences"
+description: "Connect a new subscriber to an active customer identity before storing group and topic notification preferences."
 ---
 
-Hello world.
+The customer preference APIs require an active customer in your organization. An email address entered on a public signup form is not enough to call these APIs or establish saved group/topic preferences.
+
+## 1. Collect the subscription choice
+
+In your application, explain the messages and channels the person is choosing. Collect the contact details and subscription choice through your own signup flow. Keep the record your business needs to explain when and how that choice was made.
+
+DokaAI's default enabled preference values do not record an affirmative signup. Do not treat an absent preference as proof of a subscription.
+
+## 2. Create the customer identity
+
+Add the person to the intended [customer pool](/features/customer-pool/pools) with a stable `uniqueCustomerId` and the required contact details. Confirm the customer is active and that your project belongs to the product space containing the subscription categories.
+
+Customer registration and preference saving are separate operations. If registration fails, resolve it before attempting to save preferences.
+
+## 3. Save the selected categories
+
+Use the customer's authenticated context to load [available preferences](/api-reference/customer-preferences/get-customer-preferences), then save the selected [group](/api-reference/customer-preferences/save-group-customer-preference) or [topic](/api-reference/customer-preferences/save-topic-customer-preference) choices. Reload them to confirm the result.
+
+Connect the notification handler to those categories and enable the relevant channel preference checks. Use a small test audience before adding the subscription to live notification workflows.
+
+## Existing unsubscribes
+
+A contact-level unsubscribe is separate from the customer's group/topic switches. Turning a preference on does not remove a matching contact opt-out. The public unsubscribe flow documents stopping messages; it is not an anonymous opt-in or resubscribe API.
+
+See [notification controls](/features/unsubscribe-flow/notification-controls) for how these controls interact.
