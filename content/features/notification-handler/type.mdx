@@ -1,5 +1,37 @@
 ---
-title: "Type"
+title: "Handler Type and Execution Mode"
+description: "Choose the business purpose, priority, and real-time or scheduled execution mode for a notification handler."
 ---
 
-Hello world.
+A handler's notification type describes the message's business purpose. Its execution mode describes when it runs. Configure both according to the message you intend to send.
+
+## Choose the notification type
+
+| Type | Typical purpose | Allowed priority range |
+| --- | --- | --- |
+| Transactional | An action-linked message, such as an order confirmation. | 1–5 |
+| Service | Information about the service, such as an account or service update. | 2–5 |
+| Marketing | Promotions, newsletters, or campaigns. | 3–5 |
+
+Use the types returned by the [notification types API](/api-reference/send-policy/get-notification-types). If selecting a subtype, it must be active, belong to the organization, and belong to the selected type. Marketing handlers do not support subtypes.
+
+Marketing handlers require a customer preference group or topic, and marketing email templates must include the unsubscribe system variable. Review the applicable [send policy](/features/send-policy) when choosing a type.
+
+## Choose the execution mode
+
+**Real time:** Your application triggers the handler when an event occurs. It can use payload recipients or a saved audience.
+
+**Scheduled:** A schedule determines when a saved cohort or target audience receives the notification. Configure the [schedule](/features/scheduler) and the saved audience before validation.
+
+<Image
+  src="/images/notification-handler/dokaai-notification-handler-basic-details.png"
+  alt="Handler setup showing notification type and priority controls above the Scheduling and Real time message-frequency choices."
+  width={960}
+  height={898}
+  sizes="(max-width: 640px) 100vw, 441px"
+  figureClassName="mx-auto w-full max-w-[440.64px] sm:w-[59.832%]"
+/>
+
+Scheduled templates cannot depend on template or dynamic variables supplied by a trigger request. Real-time handlers with a cohort or target list cannot use per-recipient dynamic variables. Stored customer attributes and compatible computed formulas can supply content for those workflows.
+
+After changing mode, review recipients, variables, and scheduling configuration, then validate and test the handler again. Execution mode is separate from a trigger's [test or live mode](/features/trigger-notification/test-and-live-sends).
