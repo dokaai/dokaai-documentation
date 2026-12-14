@@ -1,6 +1,51 @@
 ---
-title: "Variables and Data Mapping"
-description: "Understand template, customer, dynamic, system, and computed values and how they are referenced in notification content."
+title: "Template Variables and Data Mapping"
+description: "Choose stored, shared, recipient-specific, system, and computed values and supply them in the correct notification context."
 ---
 
-Hello world.
+A variable replaces a placeholder with a value when DokaAI prepares the message. Define the source as well as the placeholder so the renderer can find the value.
+
+## Choose the source
+
+| Source | Where the value comes from |
+| --- | --- |
+| App attribute | Built-in customer information, such as name or email. |
+| Custom attribute | A field defined in the handler's customer pool. |
+| Template variable | Shared values supplied in the trigger's `templateData`. |
+| Dynamic variable | Values supplied for an individual recipient in the trigger. |
+| System variable | A value supplied by DokaAI, such as **Unsubscribe URL**. |
+| Computed variable | A formula evaluated from its supported inputs. |
+
+<Image
+  src="/images/unsubscribe-flow/dokaai-unsubscribe-system-variable.png"
+  alt="Unsubscribe URL listed as an available system variable that DokaAI resolves when the notification is sent."
+  caption="Unsubscribe URL is one of the values supplied by DokaAI."
+  width={821}
+  height={312}
+  sizes="(max-width: 640px) 100vw, 441px"
+  figureClassName="mx-auto w-full max-w-[440.64px] sm:w-[59.832%]"
+/>
+
+Use lowercase snake_case names for new template and dynamic variables. Their declared types must match the supplied values. Email supports structured object and array variables; other channels require scalar variable types. Computed formulas cannot reference an entire object or array variable.
+
+## Match the handler's workflow
+
+Scheduled handlers cannot use template or dynamic variables from a trigger request. Real-time handlers with a saved cohort or target list cannot use dynamic variables. Use stored customer attributes where those workflows need customer-specific values.
+
+Channel-specific inputs are available through `templateDataByChannel` and each recipient's `dynamicDataByChannel`. A channel-specific value overrides the corresponding common value for that channel. Recipient values take precedence over shared template values and stored values when they resolve to the same allowed variable.
+
+## Example-1. Shared delivery date
+
+Define a string template variable named `delivery_date` on a real-time template. Use:
+
+```text
+Your delivery is planned for {{delivery_date}}.
+```
+
+Supply `"delivery_date": "15 January"` in `templateData`. The intended output is **Your delivery is planned for 15 January.** Include recipients or audience criteria with this override request.
+
+## Example-2. Different order references
+
+Define a string dynamic variable named `order_reference` for a real-time handler with payload recipients. Supply `"order_reference": "DEMO-1042"` on one recipient and `"order_reference": "DEMO-1043"` on another.
+
+A message containing `Order {{order_reference}} is ready.` should show each recipient's own reference. Test both records to check that values remain separate. See [trigger payloads](/features/trigger-notification/payload-and-overrides) for request structure and [computed formula examples](/features/computed-formulas/examples) for calculations.

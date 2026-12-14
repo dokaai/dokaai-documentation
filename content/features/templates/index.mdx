@@ -1,5 +1,40 @@
 ---
-title: "Overview"
+title: "Notification Templates"
+description: "Create channel-specific message content, map its variables, and publish a tested template for a notification handler."
 ---
 
-Hello world.
+A template defines the message a customer receives on one channel. It combines your content with customer attributes, request data, system values, or computed formulas.
+
+## 1. Open a handler's channel
+
+Choose the project and notification handler, then open the channel whose message you want to create. Configure the channel's provider integration before preparing it for delivery.
+
+## 2. Write the content
+
+Create a template with a descriptive name and the fields required by that channel. Email uses a subject and body; SMS uses text; push and in-app use a title and body. WhatsApp uses a provider template with its own category and language.
+
+<Image
+  src="/images/templates/dokaai-templates-sms-editor.png"
+  alt="SMS template editor with a message body, personalization fields, and a phone preview using the sample name Alex."
+  caption="Sample SMS preview with Alex as the name."
+  width={2800}
+  height={1800}
+  sizes="(max-width: 768px) 100vw, 795px"
+  figureClassName="mx-auto w-full max-w-[794.88px]"
+/>
+
+Follow [create and edit templates](/features/templates/create-and-edit-templates) for channel differences.
+
+## 3. Supply the variable sources
+
+Select the values used in your message and insert their placeholders. Choose stored customer attributes for customer information, request values for event-specific data, and [computed formulas](/features/computed-formulas) for supported calculations.
+
+[Variables and data mapping](/features/templates/variables-and-data-mapping) explains which sources work with real-time and scheduled handlers.
+
+## 4. Review, publish, and test
+
+Review the content with representative values, save it, and correct validation errors. Publish the template so it can satisfy the handler's channel requirements. Validate the handler and send a test to a destination you control.
+
+Check the received message and [event results](/features/events), including links and channel failures. A preview does not establish provider acceptance or delivery.
+
+Before changing content already in use, read [publishing and updates](/features/templates/publishing-and-updates).
