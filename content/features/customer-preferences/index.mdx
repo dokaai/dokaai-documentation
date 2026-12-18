@@ -1,5 +1,44 @@
 ---
-title: "Overview"
+title: "Customer Preferences"
+description: "Organize notifications into groups and topics, let customers choose channels, and apply those choices to handlers."
 ---
 
-Hello world.
+Customer preferences let a customer turn notification categories or individual channels on and off. Define the categories for your product space, collect the customer's choices, and connect the relevant handlers to them.
+
+## 1. Define the choices
+
+Create a notification group for a broad category, such as product updates, and topics for narrower choices, such as release announcements. Give each group and topic a clear name, description, and supported channels. Your project must belong to a product space. See [groups and topics](/features/customer-preferences/groups-and-topics).
+
+<Image
+  src="/images/customer-preferences/dokaai-create-preference-group.png"
+  alt="Administrator form for creating a preference group with its name, description, and supported notification channels."
+  width={1200}
+  height={933}
+  sizes="(max-width: 600px) 100vw, 600px"
+  figureClassName="mx-auto w-full max-w-[600px]"
+/>
+
+## 2. Load the customer's preferences
+
+Use the [Get Customer Preferences API](/api-reference/customer-preferences/get-customer-preferences) with the customer's authenticated context. The customer must exist and be active in the organization. The response contains active groups, their topics, and the available channel choices for that product space.
+
+When no saved choice exists, available channels are returned as enabled and group/topic off switches as false. These defaults are notification settings; they are not evidence that someone agreed to receive marketing.
+
+## 3. Save the customer's changes
+
+Save a group or topic switch, or update selected channels. You can change just one channel without replacing the other saved choices. Reload the preferences after saving so the customer sees the stored result. Follow [customer preference choices](/features/customer-preferences/preference-choices) and the [preference screen guide](/features/customer-preferences/screens).
+
+## 4. Apply preferences to a handler
+
+Configure the handler to use the intended group or topic and enable preference checks on the channels that should respect it. A handler configured with `no_preference`, or a channel whose preference check is disabled, does not apply these group/topic choices.
+
+<Image
+  src="/images/notification-handler/dokaai-notification-handler-preferences.png"
+  alt="Notification handler setup associating a selected preference group with the handler and enabling Email and SMS preference checks."
+  width={2280}
+  height={1172}
+  sizes="(max-width: 768px) 100vw, 795px"
+  figureClassName="mx-auto w-full max-w-[794.88px]"
+/>
+
+Test with one enabled and one disabled customer choice before a live send. [Worked examples](/features/customer-preferences/examples) show the expected selection. Contact [unsubscribe controls](/features/unsubscribe-flow) and [send policy](/features/send-policy) remain separate parts of delivery.

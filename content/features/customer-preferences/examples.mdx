@@ -1,5 +1,47 @@
 ---
-title: "Examples"
+title: "Customer Preference Examples"
+description: "Check email, in-app, group, and topic choices with realistic notification preference examples."
 ---
 
-Hello world.
+These examples assume an active customer, a handler linked to the stated group or topic, and preference checks enabled for the listed channels. An allowed preference route still needs valid contact details and must pass the other delivery controls.
+
+## Example-1. Keep in-app updates and stop email
+
+**Business rule:** A customer wants product updates in the application, without email copies.
+
+Create a **Product updates** group supporting email and in-app. Save this group preference:
+
+```json
+{
+  "isGroupNotificationOff": false,
+  "groupChannelLevelPreference": {
+    "email": false,
+    "in_app": true
+  }
+}
+```
+
+Reload the preferences, then trigger a test notification for a handler using that group.
+
+| Channel | Expected preference result |
+| --- | --- |
+| Email | Blocked by the group's email choice. |
+| In-app | Allowed by these preferences. |
+
+Changing the email preference alone does not disable in-app.
+
+## Example-2. Stop tips while retaining release announcements
+
+**Business rule:** Keep **Release announcements**, but stop **Product tips** within **Product updates**.
+
+Keep the group on and its email channel enabled. Set `isTopicNotificationOff` to `true` for **Product tips**. Leave **Release announcements** on and its email channel enabled. Configure each handler to use its corresponding topic and parent group.
+
+| Group off? | Topic | Topic off? | Expected email preference result |
+| --- | --- | --- | --- |
+| No | Product tips | Yes | Blocked. |
+| No | Release announcements | No | Allowed. |
+| Yes | Release announcements | No | Blocked by the parent group. |
+
+The last row is an important boundary: enabling a topic does not override an off parent group. Restore the intended group choice after testing, then reload the customer's settings.
+
+For payload formats and partial updates, see [preference choices](/features/customer-preferences/preference-choices). For delivery results, see [notification events](/features/events).
