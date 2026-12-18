@@ -1,5 +1,41 @@
 ---
 title: "Organization Service and Control"
+description: "Check organization service status, subscribe once, and pause or resume service billing at organization scope."
 ---
 
-Hello world.
+An organization subscription makes a service available to its projects. Use organization controls when the change should apply across the organization; use [project controls](/features/service-subscription/project-services) for a single project.
+
+## 1. Review the current status
+
+Select the correct organization and review its service list. The [List Organization Services API](/api-reference/organizations/get-all-organization-services) returns the available services and their organization status. Use an authenticated account with access to the intended organization.
+
+Check whether the service is already subscribed and whether billing is paused before choosing an operation.
+
+<Image
+  src="/images/service-subscription/dokaai-service-subscription-organization-services.png"
+  alt="Organization Services with an active Nudge subscription and its Pause billing control."
+  width={1682}
+  height={780}
+  sizes="(max-width: 736px) 100vw, 736px"
+  figureClassName="mx-auto w-full max-w-[736px]"
+/>
+
+## 2. Subscribe or resume
+
+Subscribe when the organization has not enabled the service. If it is already active, continue to project setup; a duplicate subscription is rejected. If the existing service is paused, use resume and then check the status again.
+
+For integrations, the organization service operations are:
+
+| Action | Method and path |
+| --- | --- |
+| Subscribe | `PUT /opm/services/{serviceId}/subscribe` |
+| Pause billing | `PUT /opm/services/{serviceId}/billing/pause` |
+| Resume billing | `PUT /opm/services/{serviceId}/billing/resume` |
+
+Use the service ID from the service list. The organization comes from the authenticated request context. These operations change service state; confirm the intended organization before submitting them.
+
+## 3. Enable the required projects
+
+After subscribing, [enable the service in each project](/features/service-subscription/project-services) that needs it. After resuming, inspect project status as well: an organization resume does not clear a separate project pause.
+
+If Nudge execution reports `ORG_BILLING_PAUSED`, restore the organization's service first. Review [pause behavior](/features/service-subscription/pausing-service) before retrying notification work.
