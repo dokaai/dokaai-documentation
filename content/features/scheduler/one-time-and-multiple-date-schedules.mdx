@@ -3,4 +3,38 @@ title: "One-Time and Multiple-Date Schedules"
 description: "Configure fixed-date notification schedules using a single execution time or multiple selected dates."
 ---
 
-Hello world.
+Use fixed dates when you know each occurrence in advance. A one-time schedule requires exactly one timestamp; a multiple-date schedule requires between 2 and 100 timestamps.
+
+## Set the dates
+
+1. Open the schedule for the intended scheduled handler.
+2. Choose a one-time or multiple-date schedule and select the timezone.
+3. Enter future dates and times. For multiple dates, review the entire list and remove unintended duplicates.
+4. Save, reopen the schedule, and verify that the dates represent the intended local times.
+5. Make the handler live after verifying recipients, channels, and published templates. Check its [event history](/features/events/browse-notification-events) after the first occurrence.
+
+<Image
+  src="/images/scheduler/dokaai-scheduler-one-time.png"
+  alt="One-time schedule configuration with a time zone selector, date picker, and hour and minute inputs."
+  caption="One-time configuration before choosing the time zone and execution time."
+  width={1072}
+  height={1024}
+  sizes="(max-width: 600px) 100vw, 600px"
+  figureClassName="mx-auto w-full max-w-[600px]"
+/>
+
+Fixed-date schedules use explicit timestamps. When working through an integration, include an offset or `Z` in each timestamp so the intended instant is unambiguous. Do not combine a multiple-date schedule with a repeat expression.
+
+Choose future times: when scheduled work is first created, timestamps already in the past are not queued as catch-up sends.
+
+## Example-1. Maintenance reminder
+
+To start a reminder on 15 January 2027 at 09:00 in `Asia/Kolkata`, use a one-time occurrence representing `2027-01-15T09:00:00+05:30`. The same instant in UTC is `2027-01-15T03:30:00Z`.
+
+The expected outcome is one scheduled handler occurrence at that instant. Confirm its event and channel results separately; the occurrence time is not a guaranteed recipient delivery time.
+
+## Example-2. Three appointment reminders
+
+For reminders on 15, 16, and 17 January 2027 at 09:00 in `Asia/Kolkata`, configure three explicit timestamps, one for each day. This creates three intended occurrences, with no daily recurrence continuing after the final date.
+
+Use a [recurring schedule](/features/scheduler/recurring-schedules) when the rule should continue beyond a short list of known dates. Check [timezones and exclusions](/features/scheduler/timezones-and-exclusions) for calendar-day limitations.
