@@ -1,0 +1,60 @@
+---
+title: "Customer Attribute Examples"
+description: "Model membership tiers and onboarding progress, enter customer values, and verify attribute-based audience selection."
+---
+
+These examples use fictional business rules. They show how an attribute definition, a customer's value, and an audience rule fit together; the rules are not DokaAI defaults.
+
+## Example-1. Select premium members
+
+**Business rule:** Select customers whose membership tier is `premium` for a member update.
+
+Create this custom definition in the intended customer pool:
+
+| Detail | Value |
+| --- | --- |
+| Field name | `membership_tier` |
+| Display name | `Membership tier` |
+| Type | `string` |
+| Description | `Current membership tier maintained by our application.` |
+
+Enter the values below on three sample customer records. In a cohort for the same pool, add an equality rule for `membership_tier` with the value `premium`.
+
+| Customer ID | `membership_tier` | Expected selection |
+| --- | --- | --- |
+| `demo-member-a` | `premium` | Included |
+| `demo-member-b` | `standard` | Excluded |
+| `demo-member-c` | `trial` | Excluded |
+
+Preview the cohort and check that only `demo-member-a` matches, then save the rule. Use the saved cohort for the member update; contact details and customer preferences still determine whether a notification can be delivered.
+
+Use the same tier spelling throughout your application. The attribute definition does not create an approved list of tier values or assign a tier to existing customers.
+
+## Example-2. Find active accounts that need onboarding help
+
+**Business rule:** Select active customers who have completed fewer than three onboarding steps.
+
+Create two custom definitions:
+
+| Field name | Display name | Type | Description |
+| --- | --- | --- | --- |
+| `account_active` | Account active | `boolean` | Whether the account is currently active. |
+| `onboarding_steps_completed` | Onboarding steps completed | `number` | Number of completed steps, maintained by our application. |
+
+Populate both values for each customer. In a cohort, join these conditions with **AND**:
+
+- `account_active` equals `true`.
+- `onboarding_steps_completed` is less than `3`.
+
+Check the boundary and inactive-account cases before saving:
+
+| Customer ID | Active | Completed steps | Expected selection |
+| --- | --- | --- | --- |
+| `demo-account-a` | `true` | `0` | Included |
+| `demo-account-b` | `true` | `2` | Included |
+| `demo-account-c` | `true` | `3` | Excluded |
+| `demo-account-d` | `false` | `1` | Excluded |
+
+The saved cohort selects active customers below the threshold for an onboarding reminder. Update the count when a customer completes another step; creating the attribute does not track events or increment the count automatically.
+
+These examples assume valid values are present. Review incomplete customer records separately and inspect sample results before using the audience. See [cohort preview and saving](/features/customer-pool/cohorts) and [customer import recovery](/features/client-jobs/uploading).

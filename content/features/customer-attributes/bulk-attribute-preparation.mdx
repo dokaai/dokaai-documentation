@@ -1,6 +1,57 @@
 ---
 title: "Bulk Attribute Preparation"
-description: "Prepare customer attribute definitions in bulk, review existing-field mappings, and resolve validation issues before saving."
+description: "Paste field names, prepare suggestions, and review names and types before creating several custom attributes."
 ---
 
-Hello world.
+Use **Bulk add fields** to create several custom attributes for the same customer pool. Review the field names and types before saving definitions or importing customers.
+
+## Open Bulk add fields
+
+Open **Customers → Customer Pool**, select the intended pool, and open **Custom Attribute**. In **Customer attribute and properties**, choose **Add attribute → Bulk add fields**. If the pool has no custom fields yet, you can also use the **Bulk add fields** button in the empty state.
+
+<Image
+  src="/images/customer-attributes/dokaai-customer-attributes-bulk-add-fields.png"
+  alt="Bulk add custom fields form with a Field names text area, supported input formats, and Prepare button."
+  width={1668}
+  height={1710}
+  sizes="(max-width: 600px) 100vw, 600px"
+  figureClassName="mx-auto w-full max-w-[600px]"
+/>
+
+## 1. Submit the source names
+
+Paste your source column names into **Field names**, then choose **Prepare**. For example, use **Customer ID**, **Email**, **Loyalty points**, and **Renewal date**. Provide at least one name; customer values are not needed at this stage.
+
+Preparation suggests mappings and reports validation results. It does not create the definitions or import customer records.
+
+Common aliases map to app fields: **Customer ID** maps to `uniqueCustomerId`, and **Email** maps to `emailId`. The custom names above normalize to `loyalty_points` and `renewal_date`.
+
+## 2. Review every proposed mapping
+
+Review each source name and its proposed mapping before using a suggestion:
+
+| Detail | What to check |
+| --- | --- |
+| Field mapping | The incoming column and its proposed destination. |
+| Display name and type | The readable label and the type of value the field will hold. |
+| Existing or new field | Whether to reuse an app or custom field, or create a new definition. |
+| Validation | Any invalid names, suggested corrections, or duplicate destinations. |
+| Reserved import input | Whether the column is reserved for imports, such as a push device token. |
+
+Existing matches retain their configured type. New custom fields default to `string`; preparation does not infer types from customer values. For the example, choose `number` for new loyalty points and `date` for a new renewal date before creating those definitions.
+
+## 3. Resolve conflicts before saving
+
+Correct invalid names using the returned explanation and suggested name. Review inferred matches and notes before accepting them. Resolve duplicate destinations so each retained source column has a clear mapping.
+
+Reuse existing app and custom fields. Keep reserved import inputs separate from custom definitions. A valid name suggestion does not validate the customer values that will later be imported.
+
+## 4. Create definitions, then import customers
+
+Save only the reviewed new custom definitions, then check that they appear in the pool's custom attribute list with the intended names and types. Reuse fields that already exist.
+
+Confirm names and types before creation: existing custom field names and types cannot be changed. See [create and edit attributes](/features/customer-attributes/create-and-edit-attributes) for those rules. Then [add or import customers](/features/customer-pool/pools) as a separate operation using the reviewed field mappings.
+
+## Prepare through the API
+
+For an integration, call [Prepare Customer Pool Attributes](/api-reference/customer-pools/prepare-customer-pool-attributes), review the returned mappings and validation results, and pass the new definitions to [Create Customer Custom Attribute](/api-reference/customer-pools/add-customer-custom-attribute). Preparation and creation use different request formats, so do not submit the preparation result unchanged.
