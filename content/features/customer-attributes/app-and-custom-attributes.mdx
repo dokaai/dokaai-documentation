@@ -1,6 +1,63 @@
 ---
 title: "App and Custom Attributes"
-description: "Compare app and custom customer attributes, their field types, and the naming and validation rules used in customer-pool setup."
+description: "Choose between built-in app attributes and pool-specific custom fields, and select a type that matches your customer data."
 ---
 
-Hello world.
+Use an app attribute when DokaAI already defines the customer information you need. Use a custom attribute for information specific to your business, such as a membership tier or completed-order count.
+
+## App attributes
+
+App attributes have predefined names and meanings. Reuse them instead of creating another field for the same information.
+
+| Field name | Use |
+| --- | --- |
+| `uniqueCustomerId` | Your application's customer identifier, unique within the pool. |
+| `name` | The customer's name. |
+| `emailId` | The customer's email address. |
+| `phoneNumber` | The customer's phone number. |
+| `countryIsoCode` | The customer's country code. |
+| `pinCode` | The customer's postal code. |
+| `timeZone` | The customer's time zone. |
+| `pushContactPoints` | Structured push contact information. |
+
+Contact fields support delivery to the corresponding channels. An attribute value alone does not establish consent or guarantee delivery; [customer preferences](/features/customer-preferences) also apply.
+
+## Custom attributes
+
+Custom definitions belong to a customer pool. A field name is the stable key used by integrations and CSV headers; its display name is the readable label. Each customer can have a different value for that field.
+
+| Type | Choose it for | Example value |
+| --- | --- | --- |
+| `string` | Labels, categories, and identifiers. | `premium` |
+| `number` | Counts or quantities used in numeric comparisons. | `12` |
+| `boolean` | A true-or-false business state. | `true` |
+| `date` | A calendar date. | `2027-01-15` |
+| `dateTime` | A date with a time. | `2027-01-15T09:30:00Z` |
+
+These are illustrative values. Use a consistent unit for numeric fields and record it in the description. For example, distinguish days from hours or an amount in dollars from an amount in cents.
+
+Custom attributes do not support array or JSON types. A structured app field such as `pushContactPoints` does not make those types available for custom definitions.
+
+## Add custom attributes
+
+Open **Customers → Customer Pool**, select the intended pool, and open **Custom Attribute**. In **Customer attribute and properties**, open **Add attribute** and choose:
+
+- **Single field** to create one custom attribute. Follow [create and edit attributes](/features/customer-attributes/create-and-edit-attributes).
+- **Bulk add fields** to create several custom attributes at once. See [bulk attribute preparation](/features/customer-attributes/bulk-attribute-preparation) for reviewing names and types.
+
+<Image
+  src="/images/customer-attributes/dokaai-customer-attributes-add-options.png"
+  alt="Customer attribute and properties with the Add attribute menu showing Single field and Bulk add fields."
+  width={1676}
+  height={840}
+  sizes="(max-width: 600px) 100vw, 600px"
+  figureClassName="mx-auto w-full max-w-[600px]"
+/>
+
+If the pool has no custom fields yet, the empty state also provides **Add first custom field** and **Bulk add fields** buttons.
+
+## Choose before saving
+
+Field names and types are fixed after creation. Store a numeric count as `number` when you need numeric comparisons; use `string` for an identifier whose leading zeros matter. Display names and descriptions can be edited later.
+
+Continue with [create and edit attributes](/features/customer-attributes/create-and-edit-attributes) for field-name rules, or [worked examples](/features/customer-attributes/examples) to see definitions and customer values together.

@@ -1,6 +1,58 @@
 ---
 title: "Create and Edit Attributes"
-description: "Explore creating and editing custom customer attributes, including field names, display names, and descriptions."
+description: "Create custom fields with valid names and types, edit their display details, and verify values in the correct customer pool."
 ---
 
-Hello world.
+Create an attribute definition before entering customer values for it. The definition belongs to one customer pool, so confirm the pool and your permission to manage its attributes before making changes. Permission to edit customer records alone may not be sufficient for a shared pool.
+
+## 1. Open custom attributes
+
+Open **Customers → Customer Pool**, select the pool, and open **Custom Attribute**. Review the existing definitions first so you can reuse a field that already represents the same information.
+
+In **Customer attribute and properties**, choose **Add attribute → Single field**. If the pool has no custom fields yet, you can also choose **Add first custom field**. To create several fields together, use [Bulk add fields](/features/customer-attributes/bulk-attribute-preparation).
+
+## 2. Define the field
+
+Provide these details for the new field:
+
+| Detail | What to enter |
+| --- | --- |
+| Field name | A stable key such as `membership_tier`. Use lowercase letters with single underscores between words. |
+| Display name | A readable label such as `Membership tier`. It is required and must contain 1–150 characters after normalization, including at least one letter or number. |
+| Field type | One of `string`, `number`, `boolean`, `date`, or `dateTime`. |
+| Description | Optional context explaining the value, its unit, or who maintains it. A nonblank description must contain 4–1,000 characters. |
+
+Field names cannot contain digits, spaces, uppercase letters, repeated underscores, or underscores at either end. For example, `membership_tier` is valid; `Membership Tier`, `tier_2`, and `tier__name` are not. Use an existing app field for built-in information and avoid reserved field names.
+
+Use letters, numbers, spaces, and ordinary punctuation in the display name. If validation reports unsupported characters, simplify the label. The display name can be readable without changing the integration key.
+
+<Image
+  src="/images/customer-attributes/dokaai-customer-attributes-single-field.png"
+  alt="Add custom attribute form with field name, display name, description, field type, and Create button."
+  width={1680}
+  height={1724}
+  sizes="(max-width: 600px) 100vw, 600px"
+  figureClassName="mx-auto w-full max-w-[600px]"
+/>
+
+## 3. Save and verify
+
+Choose **Create**, correct any validation errors, and confirm the definition's name and type in the pool's attribute list. Add or edit a customer and enter a sample value under **Custom Properties/Attribute**, then reopen the customer to verify the saved value.
+
+Defining a field does not populate existing records. For a bulk update, use the field name in your [customer CSV](/features/client-jobs/uploading) and review the import result before relying on the values.
+
+## 4. Edit display details
+
+Open an existing custom definition to change its display name or description. Its field name and type cannot be changed. If the data needs a different key or type, create a new definition, populate the corresponding customer values, and update the integrations and audience rules that should use it.
+
+## Resolve common problems
+
+| Problem | Next step |
+| --- | --- |
+| Invalid field name | Use lowercase letters separated by single underscores; choose a nonreserved name. |
+| Invalid display name or description | Check length, blank values, and unsupported characters. |
+| Name or type change rejected | Keep the existing name and type, or define a separate field. |
+| Field exists but customer value is empty | Add a value to the customer record; creating the definition does not backfill it. |
+| Value rejected during import | Check the configured type and the failed-row details in **Job Status**. |
+
+For integration work, see [create custom attributes](/api-reference/customer-pools/add-customer-custom-attribute) and [update attribute details](/api-reference/customer-pools/update-customer-custom-attribute). For realistic definitions and expected results, see [worked examples](/features/customer-attributes/examples).
