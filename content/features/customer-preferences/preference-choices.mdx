@@ -1,5 +1,45 @@
 ---
 title: "Customer Preference Choices"
+description: "Save group, topic, and channel preferences without overwriting unrelated customer choices."
 ---
 
-Hello world.
+Customers can stop a whole group, stop one topic, or choose channels within either. Read the current preferences first, then submit only the choice that changed.
+
+## Understand the switches
+
+| Setting | Effect when preference checks apply |
+| --- | --- |
+| `isGroupNotificationOff: true` | Stops the selected group's notifications, including its topics. |
+| `isTopicNotificationOff: true` | Stops the selected topic. |
+| A group channel set to `false` | Stops that channel for the group and its topics. |
+| A topic channel set to `false` | Stops that channel for the topic. |
+
+The off switches use `true` to mean stopped. Channel values use `true` to mean enabled. A topic channel set to true does not override a parent restriction.
+
+## Save one change
+
+To turn off email for a group while preserving its other choices, send this body to [Save Group Customer Preference](/api-reference/customer-preferences/save-group-customer-preference):
+
+```json
+{
+  "groupChannelLevelPreference": {
+    "email": false
+  }
+}
+```
+
+To stop a whole topic, use [Save Topic Customer Preference](/api-reference/customer-preferences/save-topic-customer-preference):
+
+```json
+{
+  "isTopicNotificationOff": true
+}
+```
+
+Include at least one change. Channel patches must contain at least one supported channel; use the channels returned for that group or topic. Omitted fields retain their existing values. Turning a whole-group switch back on does not erase separately saved channel or topic restrictions.
+
+## Verify the result
+
+Reload [customer preferences](/api-reference/customer-preferences/get-customer-preferences) and confirm the stored choice. If saving fails, keep the previous state visible and show the failure instead of presenting an unsaved change as successful.
+
+The customer, group or topic, and authenticated product-space context must match. Check these first for missing-resource or product-space errors. See [screens](/features/customer-preferences/screens) for presenting this behavior to customers.
