@@ -1,6 +1,40 @@
 ---
 title: "Event Details and Snapshots"
-description: "Inspect available event summaries, overrides, handler snapshots, and Full JSON in the event details view."
+description: "Compare an event's overrides, captured handler configuration, and execution details when diagnosing a notification run."
 ---
 
-Hello world.
+Event details explain the specific run you selected. Review the event identity first, then compare its captured configuration with the behavior you expected.
+
+## Review the event context
+
+Confirm the handler, event ID, mode, creation time, and event status. The idempotency key identifies the trigger request used for duplicate prevention; it is different from the event ID used to retrieve the event.
+
+Read any request overrides before comparing the event with the handler editor. Overrides can change the effective recipients or enabled channels for that run. Follow [payload and overrides](/features/trigger-notification/payload-and-overrides) when investigating a difference.
+
+## Read the handler snapshot
+
+When present, the execution snapshot captures the handler settings used to build the run, including:
+
+- Notification kind and preference scope.
+- Selected channels and their published template references.
+- Recipient criteria and whether an override was applied.
+- Per-channel send-policy settings when available.
+
+Use this snapshot for historical investigation. Editing the handler later does not make the old event evidence of the new configuration. A template reference identifies the captured template; it is not necessarily the complete rendered message for every recipient.
+
+## Inspect execution details
+
+Execution information includes the processing status, available stage summaries, start and completion times, and the last reported error. Some fields are optional and an execution record can be absent. Do not interpret an omitted field as a zero count or a successful stage.
+
+<Image
+  src="/images/events/dokaai-event-execution-summary.png"
+  alt="Execution summary for a completed test event showing Overall Success, Email channel, Routing Success, and four completed stages."
+  width={2384}
+  height={436}
+  sizes="(max-width: 768px) 100vw, 795px"
+  figureClassName="mx-auto w-full max-w-[794.88px]"
+/>
+
+If you inspect raw JSON through the event detail API, keep it private: configuration and payload information can still be sensitive even when recipient fields are masked. Use an event ID and a redacted error when asking for support.
+
+Continue with [execution and channel results](/features/events/execution-and-channel-results) to identify the first stage that needs correction.
