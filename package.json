@@ -18,25 +18,25 @@
     "fumadocs-mdx": "15.6.6",
     "fumadocs-openapi": "12.6.11",
     "fumadocs-ui": "16.19.11",
-    "lucide-react": "^1.88.0",
-    "next": "16.5.0",
+    "lucide-react": "^1.94.0",
+    "next": "16.5.3",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
-    "shiki": "^4.0.2",
+    "shiki": "^4.6.1",
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",
     "@types/mdx": "^2.0.13",
-    "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.2.3",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.5.0",
-    "postcss": "^8.5.34",
+    "eslint-config-next": "16.5.3",
+    "postcss": "^8.5.35",
     "tailwindcss": "4.3.5",
-    "tsx": "^4.21.0",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
-    "vite": "^8.4.1"
+    "vite": "^8.4.4"
   }
 }
