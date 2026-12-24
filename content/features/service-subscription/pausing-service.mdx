@@ -1,5 +1,34 @@
 ---
 title: "Impact of Pausing a Service"
+description: "Understand which Nudge executions a billing pause blocks and how to verify service recovery before retrying notifications."
 ---
 
-Hello world.
+Pausing Nudge billing prevents new notification execution at the organization or project pause checks. Choose the smallest scope that covers your maintenance work.
+
+## Before pausing
+
+Review the affected handlers and schedules. An organization pause applies across its projects; a project pause applies to one project. Record which level you pause so recovery does not leave a second pause in place.
+
+Use the operations in [organization controls](/features/service-subscription/organization-services) or [project controls](/features/service-subscription/project-services), then read back the service status.
+
+## What happens to notifications
+
+| Work | Effect of a pause |
+| --- | --- |
+| New API trigger, including a test | Rejected with `ORG_BILLING_PAUSED` or `PROJECT_BILLING_PAUSED`. |
+| A scheduled occurrence dispatched while paused | Recorded as skipped with the corresponding billing-pause reason. |
+| Queued execution that has not created an event | The worker checks the pause again and can skip starting it. |
+| Execution with an existing event, or a message already sent to a provider | A pause is not a recall or a guarantee of cancellation. |
+
+The pause changes service billing state; it does not delete handlers, customer records, or provider settings. A successful pause response does not prove that all work already in progress has stopped.
+
+## Resume and verify
+
+1. Resume the organization service if it is paused.
+2. Resume any affected project service that remains paused.
+3. Read both statuses and send a controlled test notification.
+4. Inspect [events and channel results](/features/events) before reopening normal traffic.
+
+Review skipped schedule occurrences separately. Do not assume that resuming replays missed notifications. Decide whether a missed message is still useful, check for an existing execution, and trigger it deliberately if needed.
+
+If both levels are unpaused but a notification still fails, inspect the handler status, published templates, provider configuration, customer preferences, and send-policy results. These remain independent delivery requirements.
