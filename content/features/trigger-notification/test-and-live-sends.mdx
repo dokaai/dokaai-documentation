@@ -1,6 +1,42 @@
 ---
 title: "Test and Live Sends"
-description: "Compare test and live trigger modes and review the recipient, channel, and handler-mode checks performed before sending."
+description: "Use the correct handler state for test and live triggers and verify recipients, message content, and delivery outcomes."
 ---
 
-Hello world.
+Use a test trigger to verify a configured handler before live use. Choose a small set of recipients you control: test mode can send actual notifications.
+
+## Check the handler state
+
+| Handler state | Test trigger | Live trigger |
+| --- | --- | --- |
+| `draft` | Rejected | Rejected |
+| `validated` | Allowed | Rejected |
+| `live` | Allowed | Allowed |
+
+Validation requires a customer pool, recipient configuration, preference configuration, and at least one active channel. Each active channel needs a published template. Scheduled handlers also need a valid schedule and a saved audience.
+
+## Run and inspect a test
+
+1. Confirm the handler and project identifiers.
+2. Provide controlled recipients and the values required by the published template.
+3. Set `mode` to `test` and select the intended channels.
+4. Submit the trigger and keep its response.
+5. Open the resulting [event details](/features/events/event-details-and-snapshots), then check each channel and the received message.
+
+<Image
+  src="/images/trigger-notification/dokaai-test-handler-configuration.png"
+  alt="Test Handler configuration sheet showing channel selection, recipient type, selected Test List, and template value inputs."
+  caption="The Test Handler setup before submitting a test."
+  width={1680}
+  height={1800}
+  sizes="(max-width: 600px) 100vw, 600px"
+  figureClassName="mx-auto w-full max-w-[600px]"
+/>
+
+An accepted request can still result in skipped, delayed, or failed processing. Missing contact data, customer preferences, send policy, template data, and provider failures require different corrections. Check the recorded reason before trying again.
+
+## Move to live use
+
+Move the validated handler to `live`, then submit `mode: "live"` with the intended audience. For a scheduled handler, going live can activate its configured schedule, so check dates, time zone, and audience first.
+
+If triggering is rejected because the service is paused, resolve the relevant [service state](/features/service-subscription/pausing-service). Repeated trigger attempts do not fix a paused service or invalid handler configuration.
