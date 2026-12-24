@@ -1,5 +1,27 @@
 ---
-title: "Dokaai In-App Pricing"
+title: "DokaAI In-App Integration"
+description: "Connect the built-in in-app provider and verify notifications for a known application customer."
 ---
 
-Hello world.
+DokaAI In-App is the built-in provider for notifications inside your application. Its provider ID is `dokaaiInApp`; the delivery channel is `in_app`.
+
+## Configure the integration
+
+Open your organization's notification provider integrations and choose DokaAI In-App. Enter a recognizable name and save the integration. DokaAI associates it with the current organization; you do not supply a separate provider API key for this integration.
+
+Select the integration on the handler's in-app channel and configure the message template. Use the correct project, product space, and customer identity for the application that will display the notification.
+
+## Verify the application experience
+
+1. Use a known customer in the intended pool with a valid `uniqueCustomerId` and product-space association.
+2. Configure and publish the handler's in-app template.
+3. Trigger a controlled notification for that customer.
+4. Inspect the [event](/features/events) for recipient or template failures, then confirm the notification appears for the same customer in your application.
+
+Saving or validating the integration does not send an in-app test message and does not establish that your application's inbox is connected. If nothing appears, check customer identity, product space, channel configuration, and the application's authenticated notification connection.
+
+## Plan usage and cost
+
+Check your organization's current subscription and usage terms before a large rollout. This guide does not define a fixed price or free allowance. A configured integration alone does not establish which usage is included in your organization's plan.
+
+See [service subscriptions](/features/service-subscription) and [handler channels and templates](/features/notification-handler/channels-and-templates).
