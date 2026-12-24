@@ -1,5 +1,57 @@
 ---
-title: "How to Configure"
+title: "Configure Send Policy"
+description: "Review effective send policy, configure a valid DND window, and check organization and customer limit settings."
 ---
 
-Hello world.
+Configure send policy for the intended organization, notification type, and channel. Read the effective policy first so you can distinguish system defaults from saved organization values.
+
+## 1. Read the current policy
+
+Use the [notification types reference](/api-reference/send-policy/get-notification-types) to identify the type, then read [its channel policy](/api-reference/send-policy/get-send-policy-by-channel-and-notification-type). Check `dndSource`, the DND fields, available limit windows, and `allowCriticalDNDBypass`.
+
+## 2. Configure quiet hours
+
+<Image
+  src="/images/send-policy/dokaai-send-policy-marketing-quiet-hours.png"
+  alt="Marketing quiet-hours form with start and end times, Delay action, and a fallback time zone."
+  width={2088}
+  height={370}
+  sizes="(max-width: 736px) 100vw, 736px"
+  figureClassName="mx-auto w-full max-w-[736px]"
+/>
+
+| Field | Accepted value |
+| --- | --- |
+| `startMin` | Start minute after midnight, from 0 to 1439. |
+| `endMin` | End minute after midnight, from 0 to 1439. |
+| `timezone` | An IANA time zone, such as `Asia/Kolkata`. |
+| `action` | `delay` to wait for an allowed slot, or `drop` to stop the route without delayed replay. |
+
+For an enabled DND window, start and end must differ. An end earlier than the start represents an overnight window. The start is included and the end is excluded: a 22:00–07:00 window blocks 22:00, but no longer blocks at 07:00.
+
+This example represents that window and uses the policy time zone only when a valid recipient time zone is unavailable:
+
+```json
+{
+  "startMin": 1320,
+  "endMin": 420,
+  "timezone": "Asia/Kolkata",
+  "action": "delay"
+}
+```
+
+The system determines whether DND is enabled. Equal start/end times are not a way to disable it.
+
+## 3. Review limit settings
+
+The dashboard labels **Org caps** and **Per user caps** as **Preview Only**: configuration changes and cap enforcement are not yet active. Do not rely on these controls to limit campaign volume.
+
+The API configuration model supports organization limit overrides for day and month windows. Customer limit overrides support minute, hour, day, week, and month windows, subject to the windows provided by the type/channel defaults. Maximum counts must be positive integers, must not exceed the default or supported capacity, and cannot repeat a window within the same rule list.
+
+Overrides tighten supported defaults. An omitted default window remains in the effective policy; an empty override list is not an instruction to remove every default limit.
+
+## 4. Save, read back, and test
+
+Save the configuration, resolve any validation error, and read the effective policy again. Confirm the values for every affected channel. Create a new test event and check the route inside and outside the DND boundary. A permitted time is eligibility for processing, not a promise of delivery at that exact minute.
+
+See [DND exceptions](/features/send-policy/dnd-exceptions) before adding subtype IDs, and [Marketing behavior](/features/send-policy/marketing-compliance) before interpreting a remaining country restriction.

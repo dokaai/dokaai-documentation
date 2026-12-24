@@ -1,5 +1,39 @@
 ---
 title: "Project Service Subscription"
+description: "Enable a subscribed service in one project and check organization and project status before sending."
 ---
 
-Hello world.
+Enable a service in the project that owns your notification handlers. The organization must already have an active, unpaused subscription to that service.
+
+## 1. Check the project and organization
+
+Select the intended organization and project. Review [project services](/api-reference/projects/get-all-services-in-project) and [organization services](/api-reference/organizations/get-all-organization-services). If the organization is not subscribed or is paused, resolve that in [organization controls](/features/service-subscription/organization-services) first.
+
+<Image
+  src="/images/service-subscription/dokaai-project-service-status.png"
+  alt="Project configuration showing Nudge Enabled, Organization subscribed, and the project's assigned product space."
+  width={852}
+  height={704}
+  sizes="(max-width: 640px) 100vw, 441px"
+  figureClassName="mx-auto w-full max-w-[440.64px] sm:w-[59.832%]"
+/>
+
+## 2. Enable or resume the service
+
+Enable the service for a project that needs access. Use resume when the project's existing service is paused, then refresh its status.
+
+| Action | Method and path |
+| --- | --- |
+| Enable | `PUT /opm/projects/{projectId}/services/{serviceId}/enable` |
+| Pause billing | `PUT /opm/projects/{projectId}/services/{serviceId}/billing/pause` |
+| Resume billing | `PUT /opm/projects/{projectId}/services/{serviceId}/billing/resume` |
+
+Use the project and service IDs returned for your account. A project must belong to the authenticated organization. Enablement is rejected if the organization service is unavailable or paused; resume can also be rejected when the project is already enabled.
+
+## 3. Verify a controlled workflow
+
+Confirm that both service levels are available. Configure a [provider integration](/features/notification-provider-integration) and [notification handler](/features/notification-handler), then test with recipients you control and inspect the [event results](/features/events).
+
+**Example:** Enable Nudge for a staging project to test a new workflow. Enabling staging does not enable a separate production project. If staging is later paused, inspect its own state before resuming; organization status still applies to both projects.
+
+For maintenance and recovery, see [the impact of pausing a service](/features/service-subscription/pausing-service).
