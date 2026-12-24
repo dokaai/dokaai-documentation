@@ -1,6 +1,42 @@
 ---
 title: "Create and Edit Templates"
-description: "Explore the channel-specific editors used to create and edit email, SMS, push, WhatsApp, and in-app notification templates."
+description: "Prepare the content required by each channel and save a draft template with compatible variable definitions."
 ---
 
-Hello world.
+Create templates inside a notification handler's channel. Confirm the project, handler, channel, and provider integration before entering content.
+
+## 1. Name the template
+
+Use a name that identifies its purpose, such as `Order confirmation email`. A template name must be nonblank and no more than 500 characters. The template's channel type cannot be changed later; create a separate template for another channel.
+
+## 2. Complete the channel content
+
+| Channel | Content to prepare |
+| --- | --- |
+| Email | Subject and email body. Check links and any configured attachments. |
+| SMS | Message text with the required values. |
+| Push | Title and body; optional supported action, image, and platform settings. |
+| In-app | Title and body; optional subtitle, images, tags, attachments, and navigation actions. |
+| WhatsApp | Template name, category, language, body, and supported header, footer, or buttons. |
+
+For a provider-managed template, use the external template identifier supported by the selected integration. Keep that provider content and its variable mapping aligned with the handler.
+
+## 3. Define and insert variables
+
+Select the required [variable sources](/features/templates/variables-and-data-mapping). Use their placeholders in the message and provide suitable sample inputs for review. For marketing email, select and include the **Unsubscribe URL** system variable.
+
+<Image
+  src="/images/templates/dokaai-templates-sms-editor.png"
+  alt="SMS message body using the name placeholder, with Alex entered as a sample value in the personalization panel and shown in the phone preview."
+  caption="The sample value Alex replaces the name placeholder in the SMS preview."
+  width={2800}
+  height={1800}
+  sizes="(max-width: 768px) 100vw, 795px"
+  figureClassName="mx-auto w-full max-w-[794.88px]"
+/>
+
+## 4. Save and verify
+
+Save the draft and resolve the reported content or variable errors. Review the saved content, then follow [preview and validation](/features/templates/template-preview-and-validation).
+
+Published templates cannot be edited directly. Follow [publishing and updates](/features/templates/publishing-and-updates) to prepare a replacement or unpublish an eligible template before editing. WhatsApp templates awaiting provider approval also cannot be edited while pending.
