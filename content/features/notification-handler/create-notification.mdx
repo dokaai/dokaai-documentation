@@ -1,5 +1,35 @@
 ---
-title: "Create Notification"
+title: "Create a Notification Handler"
+description: "Set the handler identity, customer pool, notification type, and execution mode before completing its send configuration."
 ---
 
-Hello world.
+Create a separate handler for a repeatable notification, such as an order confirmation or a renewal reminder. You need access to the project and the customer pool the handler will use.
+
+## 1. Set the basic details
+
+Choose a name that describes the business event and a handler key such as `order_confirmation`. The key must begin with a lowercase letter, contain lowercase letters, digits, and single underscores between words, and be at most 30 characters long. Add a description explaining when the application should use it.
+
+Choose the customer pool and the [notification type](/features/notification-handler/type). Select an available subtype when applicable and a priority allowed for that type.
+
+<Image
+  src="/images/notification-handler/dokaai-notification-handler-basic-details.png"
+  alt="Basic notification handler details with customer data pool, notification type, priority, and message frequency controls."
+  width={1056}
+  height={994}
+  sizes="(max-width: 640px) 100vw, 441px"
+  figureClassName="mx-auto w-full max-w-[440.64px] sm:w-[59.832%]"
+/>
+
+## 2. Choose when it runs
+
+Use real-time mode for notifications initiated by an application request. Use scheduled mode for a saved audience that should receive messages at configured times. Scheduled handlers also need a [schedule](/features/scheduler); they cannot use payload-based recipients.
+
+## 3. Complete the draft
+
+Configure [recipients](/features/notification-handler/recipients), [customer preferences](/features/notification-handler/preferences), and [channels with published templates](/features/notification-handler/channels-and-templates). Each active channel needs a published template, and at least one channel must remain active.
+
+## 4. Validate and check the result
+
+Move the draft to `validated`. Resolve the reported missing configuration before trying again. Run a test with a controlled recipient, inspect the event and actual message, then move the handler to `live` for live sends.
+
+For an application integration, use the handler identifier from the configured handler. The [handler lookup API](/api-reference/notification-handlers/get-notification-handler-by-key) can retrieve a handler by its stable key.

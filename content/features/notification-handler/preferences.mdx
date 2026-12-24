@@ -1,5 +1,39 @@
 ---
-title: "Preferences"
+title: "Handler Customer Preferences"
+description: "Associate a handler with a preference group or topic so customer choices can be applied during notification processing."
 ---
 
-Hello world.
+Preference configuration connects a handler to the kind of communication a customer has chosen to receive. Set it before validating the handler.
+
+## Choose the preference scope
+
+| Setting | Configure |
+| --- | --- |
+| Group | The preference group for this communication. Leave the topic unset. |
+| Topic | Both the group and the topic within it. |
+| No preference | Neither a group nor a topic. This is unavailable for marketing handlers. |
+
+For example, associate a product newsletter with the appropriate marketing group and newsletter topic. A delivery address alone does not represent that customer's preference.
+
+<Image
+  src="/images/notification-handler/dokaai-notification-handler-preferences.png"
+  alt="Handler preference configuration with Send based on customer preferences selected, a Groups or Topics choice, and Email and SMS channel checks."
+  width={2280}
+  height={1172}
+  sizes="(max-width: 768px) 100vw, 795px"
+  figureClassName="mx-auto w-full max-w-[794.88px]"
+/>
+
+## Save and test
+
+Save the preference configuration on the handler and enable preference checks for each channel that should apply these choices. Marketing handlers require a group or topic before they can become validated or live. A missing group or topic must be corrected before validation succeeds.
+
+Use controlled customer records with different preference choices to test the intended result. Inspect [execution and channel results](/features/events/execution-and-channel-results) to distinguish preference decisions from template or provider failures.
+
+Changing a handler's preference association does not record a customer's choice. Manage those choices through [customer preferences](/features/customer-preferences).
+
+## Related controls
+
+Customer preferences and [send policy](/features/send-policy) are separate checks. Choosing no preference does not disable send policy or guarantee delivery. Marketing email templates also need the unsubscribe system variable; see [unsubscribe flow](/features/unsubscribe-flow).
+
+For integrations that configure handlers, use the [Manage Handler Preferences API](/api-reference/notification-handlers/manage-handler-preferences).
