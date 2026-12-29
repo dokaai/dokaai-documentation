@@ -1,5 +1,22 @@
 ---
 title: "Send Policy"
+description: "Understand the timing rules that can let a notification route proceed, delay it, or drop it."
 ---
 
-Hello world.
+Send policy defines when a notification route can proceed. Dokaai looks up the effective policy for the organization, the handler's notification type, and the channel. System defaults apply before you save an organization override.
+
+## Quiet hours and outcomes
+
+Do Not Disturb (DND) is a quiet-hours window. Dokaai uses a valid recipient time zone when available and the policy time zone as a fallback.
+
+| Outcome | What it means |
+| --- | --- |
+| **Proceed** | The channel route can continue processing. |
+| **Delay** | The route waits for an allowed time and is evaluated again when it resumes. |
+| **Drop** | The route stops without a retry from that policy decision. |
+
+Marketing can also be subject to country-specific timing restrictions. For Transactional and Service messages, a subtype can qualify for a channel-specific DND exception when the system allows it.
+
+## Check a policy change
+
+Review each channel on the handler, then trigger a new test and check the [event's routing stage](/core-concepts/notification-lifecycle-and-events). Existing events retain the policy captured for their run. Follow [Configure send policy](/onboarding/send-policy) to set up or change a quiet-hours window.
