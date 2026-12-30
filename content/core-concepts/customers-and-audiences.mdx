@@ -3,4 +3,20 @@ title: "Customers and Audiences"
 description: "Choose between customer records, explicit lists, query-based cohorts, and payload recipients."
 ---
 
-Hello world.
+A customer record describes an individual. An audience determines which customers a notification handler selects for a run.
+
+## Customer records and pools
+
+A customer pool stores records with a **Unique Customer ID**, channel contact details such as email or phone, and optional attributes such as plan or renewal date. Select the pool available to your project before you add records or define an audience.
+
+## Choose a recipient source
+
+| Source | When to use it | Example |
+| --- | --- | --- |
+| **Payload** | Your application knows the recipient when it sends a real-time request. | Send an order confirmation to the customer who placed the order. |
+| **Customer Cohort** | The audience should follow rules evaluated against the current customer records. | Send renewal reminders to customers who match your renewal criteria. |
+| **Target List** | You want an explicit list with membership you can review. | Send a launch update to a list of selected pilot users. |
+
+A saved cohort stores rules. A target list stores member records. Running a query to populate a target list adds matches at the time it runs. To reflect later changes, review and update the list.
+
+Check sample matches or list membership before using a saved audience. Contact details, [customer preferences](/core-concepts/preferences-and-policy), and [send policy](/core-concepts/send-policy) can still affect which messages proceed. See [Customer Pool](/features/customer-pool) for setup.
