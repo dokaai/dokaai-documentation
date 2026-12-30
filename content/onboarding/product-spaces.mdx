@@ -1,5 +1,21 @@
 ---
 title: "Create and associate a product space"
+description: "Create a product space and assign it to a DokaAI project so handlers can use the right customer preferences."
 ---
 
-Hello world.
+A product space represents the customer-facing product whose notification preferences a project uses. Create the space in the same organization as the project, or reuse the existing space for that product.
+
+## Create the space
+
+1. In the organization, open **Product Spaces** and check whether the product already has a space.
+2. If you need a new one, enter a name such as `Storefront` and add a description that identifies the product. Save it and confirm it appears in the organization.
+
+## Assign it to the project
+
+1. Open the project’s **Project configuration** and find **Product space**.
+2. Select the intended space and save. If the project already has one, use **Change** to select a different space.
+3. Reopen the project and confirm the assigned name and product space code.
+
+Before changing the space on an existing project, review the preferences used by its handlers. DokaAI resets handler preference settings that are incompatible with the new space. Recheck those handlers before sending again.
+
+Next, [enable the service in the project](/onboarding/enable-service).

@@ -1,6 +1,29 @@
 ---
 title: "Quickstart"
-description: "Understand the product, configure a notification, or connect your application."
+description: "Configure a handler, send a test notification, and inspect the result."
 ---
 
-Hello world.
+Use DokaAI Nudge to send an order confirmation to one test mailbox. You’ll configure a notification handler, the workflow that connects an audience to a channel and message template, and check the result in its event history.
+
+## Before you start
+
+Use a project with Nudge enabled and a working email provider integration. Under **Nudge Service**, open **Customers → Customer Pool** and identify a pool you can use for the handler. Have a mailbox you control ready. If you are setting up DokaAI for the first time, start with [Onboarding prerequisites](/onboarding).
+
+## Configure a handler
+
+1. In your Nudge project, create a notification handler named `Order confirmation test` with a key such as `order_confirmation_test`. Select your customer pool, the **Transactional** notification type, and real-time execution.
+2. In **Recipients**, choose **At send time** so you can supply the recipient when you test. Under customer preferences, choose **No preference** for this transactional test.
+3. Add the **Email** channel, select your email provider integration, and create a template. Use a subject such as `Order confirmation test` and a plain message such as `We received your test order.` Publish the template.
+4. Save the configuration and move the handler to `validated`. If validation fails, fix the reported configuration issue and validate again.
+
+## Send a test email
+
+1. Open **Test Handler** and select **Email** as the only channel.
+2. Under **Choose recipient type**, select **Payload** and add the one email address you control.
+3. Confirm the recipient and click **Test handler**. Test mode can send a real email.
+
+## Check the result
+
+Open the handler’s event history and find the latest test run. Check the Email outcome, then open your test mailbox and verify the sender, subject, and body. An accepted trigger means the run was queued. If the email is missing, open the event details and check for a skipped, delayed, or failed send before trying again.
+
+To send from your application, set up [API keys (for developers)](/onboarding/api-keys) and use the [Trigger Notification Handler API](/api-reference/notification-handlers/trigger-notification-handler).
