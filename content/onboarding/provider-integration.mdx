@@ -1,0 +1,26 @@
+---
+title: "Provider integration"
+description: "Connect a notification provider, test its credentials and sender, and select it for your first handler."
+---
+
+A provider integration connects a delivery channel, such as Email, to the account that sends messages. Install the integration in the organization that owns your Nudge project.
+
+## Connect your first provider
+
+1. In the organization, open **Integrations**, then **Notification providers**. Choose the provider for your first channel.
+2. Give the integration a name your team can recognize, such as `Test email`. Enter the provider credentials and required sender details.
+3. Select **Test & Install** where available. If prompted for a destination, use a mailbox, phone number, or device you control. Provider validation can send a real notification.
+4. Confirm the integration appears under the intended channel. When configuring your handler, select this integration for that channel.
+
+The example below shows the SendGrid fields. Use the sender address verified in your SendGrid account. [SendGrid setup guide](/integration/providers/sendgrid)
+
+<Image
+  src="/images/notification-provider-integration/dokaai-provider-sendgrid-create.png"
+  alt="SendGrid setup form with fields for the integration name, API key, From email address, and sender name."
+  width={1682}
+  height={1724}
+  sizes="(max-width: 600px) 100vw, 600px"
+  figureClassName="mx-auto w-full max-w-[600px]"
+/>
+
+If validation fails, check the credentials, sender verification, and test destination. After installation, use [Quickstart](/) to verify the full path from handler to mailbox.

@@ -1,0 +1,30 @@
+---
+title: "Notification Lifecycle and Events"
+description: "Trace a Nudge handler run through trigger, routing, template, and delivery to find where it succeeded or stopped."
+---
+
+A notification event records a run of a handler. Use its event history to see what the run received, which recipients were routed, and how each delivery channel performed.
+
+## Follow the stages
+
+| Stage | What to inspect |
+| --- | --- |
+| **Trigger** | The handler, test or live mode, and any values or audience supplied by the request. |
+| **Routing** | Resolved recipients and decisions such as missing contact details, preferences, and send-policy delays. |
+| **Template** | Whether each channel's template could be filled with the available values. |
+| **Delivery** | Per-channel results and available provider errors. |
+
+<Image
+  src="/images/events/dokaai-event-delivery-diagnostics.png"
+  alt="Stage diagnostics with Trigger, Routing, Template, and Delivery, showing one successful Email result."
+  width={2384}
+  height={1004}
+  sizes="(max-width: 768px) 100vw, 795px"
+  figureClassName="mx-auto w-full max-w-[794.88px]"
+/>
+
+## Investigate a result
+
+Open the handler's event history and match the run by time, mode, and event ID or idempotency key when available. If the event has a configuration snapshot, use it to check the settings that applied to that run.
+
+The overall status summarizes processing. Check the affected stage and channel before retrying. For a test, confirm the message in the destination you control. See [Execution and Channel Results](/features/events/execution-and-channel-results) for how to read counts and partial results.

@@ -1,0 +1,29 @@
+---
+title: "Organization & Billing"
+description: "Review the organization’s Nudge subscription, billing details, and current usage, and understand the effect of a billing pause."
+---
+
+Manage Nudge subscriptions and billing in the organization that owns the sending projects. Start by selecting the intended organization and confirming you have billing access.
+
+## Review the subscription and usage
+
+1. Open **Organization Services** and find **Nudge**. Check whether the organization is subscribed and whether billing is paused.
+2. Open the organization's billing settings to review the billing account details, active plan, and billing-period dates.
+3. Check usage and the remaining event allowance for that period. If the plan supports overage, also review how much overage capacity remains. Developers can read the same plan and usage data through the [Notification Service Plan Usage Summary API](/api-reference/subscription/get-service-plan-usage-summary).
+
+<Image
+  src="/images/service-subscription/dokaai-service-subscription-organization-services.png"
+  alt="Organization Services showing Nudge as Subscribed with its Pause billing control."
+  width={1682}
+  height={780}
+  sizes="(max-width: 736px) 100vw, 736px"
+  figureClassName="mx-auto w-full max-w-[736px]"
+/>
+
+## Pause or resume Nudge
+
+An organization-level billing pause can block new Nudge executions across its projects, including test triggers. Use project service controls if the pause should apply to just one project. Work already in progress can continue.
+
+After resuming the organization service, check for projects that are still paused, then run a controlled test and review its event. Review any missed scheduled runs before sending them again. See [Impact of Pausing a Service](/features/service-subscription/pausing-service).
+
+See [Account Tiers](/account-and-teams/account-tiers) for what to compare when selecting a plan.

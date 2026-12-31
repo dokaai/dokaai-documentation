@@ -1,0 +1,16 @@
+---
+title: "Create a project"
+description: "Create a project inside your organization to manage a distinct set of Nudge notification workflows."
+---
+
+A project is where your team creates notification handlers and reviews their events. Use a dedicated test project when you want to configure and verify a workflow separately from production.
+
+## Create and verify the project
+
+1. Select the organization that should own the project.
+2. Open **Projects** and start creating a project. Enter a recognizable name such as `Storefront staging` and add a description of what it’s for.
+3. Save, then open the new project and confirm its name and organization. If the name is already in use, choose a distinct name.
+
+If your backend will trigger notifications, keep track of the project ID for the API request. The [Get Project API](/api-reference/projects/get-project-by-id) returns details for a project ID.
+
+Next, [create and associate a product space](/onboarding/product-spaces), then [enable Nudge](/onboarding/enable-service) in the project.

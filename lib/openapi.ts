@@ -3,7 +3,13 @@ import dokaaiOpenApiSpec from 'dokaai-openapi-spec';
 import { withBasePath } from '@/lib/shared';
 
 function getDokaaiOpenAPISchema() {
-  const schema = dokaaiOpenApiSpec as any;
+  // The generator repeats component names as relative $id values on inline
+  // schemas. Those IDs rebase #/components/... refs inside recursive schemas.
+  // Keep document-relative refs rooted at the OpenAPI document for the bundler.
+  const componentNames = new Set(Object.keys(dokaaiOpenApiSpec.components.schemas));
+  const schema = JSON.parse(JSON.stringify(dokaaiOpenApiSpec, (key, value) =>
+    key === '$id' && componentNames.has(value) ? undefined : value,
+  ));
   const declaredTags = new Set((schema.tags ?? []).map((tag: { name: string }) => tag.name));
   const tags = [...(schema.tags ?? [])];
 
@@ -30,7 +36,7 @@ function getDokaaiOpenAPISchema() {
 
 export const openapi = createOpenAPI({
   proxyUrl: withBasePath('/api/proxy'),
-  input: () => ({
-    'api/index.json': getDokaaiOpenAPISchema(),
-  }),
+  input: {
+    'api/index.json': getDokaaiOpenAPISchema,
+  },
 });

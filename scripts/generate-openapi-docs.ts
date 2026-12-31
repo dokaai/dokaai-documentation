@@ -40,7 +40,8 @@ async function main() {
     output: OUTPUT_DIR,
     per: 'operation',
     groupBy: 'tag',
-    name(result, document) {
+    name(result) {
+      const document = this.document;
       if (result.type === 'operation') {
         const operation = document.paths?.[result.item.path]?.[result.item.method];
 
@@ -54,7 +55,10 @@ async function main() {
         );
       }
 
-      const hook = document.webhooks?.[result.item.name]?.[result.item.method];
+      const pathItem = document.webhooks?.[result.item.name];
+      const hook = pathItem
+        ? this.dereferenceShallow(pathItem)[result.item.method]
+        : undefined;
       return toKebabCase(hook?.operationId ?? result.item.name);
     },
     meta: false,

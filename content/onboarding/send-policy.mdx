@@ -1,0 +1,26 @@
+---
+title: "Configure send policy"
+description: "Review and configure the quiet hours that apply to your Nudge notification type and channel."
+---
+
+Send policy controls when Nudge can send a notification. Review the effective policy for the notification type and channel you plan to use, then save an organization override only if you need to change the defaults.
+
+## Review and set quiet hours
+
+1. In your organization’s **Send Policy** settings, select the notification type that matches your message, such as **Transactional** for an order confirmation, and check the channel you plan to send on.
+2. When editing a Do Not Disturb (DND) window, set **From**, **To**, and **Timezone**. To span midnight, choose an end time earlier than the start time. The configured time zone applies when a valid recipient time zone is unavailable.
+3. Under **Action during DND**, choose **Delay** to defer the send until an allowed time or **Drop** to skip it, where the policy offers that option.
+4. Save and reopen the policy. Trigger a new test and check the event outcome for the channel to see whether the send proceeded, was delayed, or was skipped.
+
+<Image
+  src="/images/send-policy/dokaai-send-policy-marketing-quiet-hours.png"
+  alt="Marketing quiet hours set from 7 PM to 8 AM in UTC, with the Delay action selected."
+  width={2088}
+  height={370}
+  sizes="(max-width: 736px) 100vw, 736px"
+  figureClassName="mx-auto w-full max-w-[736px]"
+/>
+
+Marketing has additional timing rules and requires quiet hours. DND bypass exceptions are unavailable for Marketing. Limits marked **Preview Only** are unavailable for enforcing send volume.
+
+Developers can read back the effective settings through the [channel and notification type policy API](/api-reference/send-policy/get-send-policy-by-channel-and-notification-type).

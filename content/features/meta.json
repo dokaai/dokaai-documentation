@@ -1,0 +1,24 @@
+{
+  "title": "Features",
+  "root": true,
+  "icon": "Layers",
+  "pages": [
+    "index",
+    "client-jobs",
+    "cohorts",
+    "computed-formulas",
+    "customer-attributes",
+    "customer-pool",
+    "customer-preferences",
+    "events",
+    "notification-handler",
+    "notification-provider-integration",
+    "scheduler",
+    "send-policy",
+    "service-subscription",
+    "target-audience-list",
+    "templates",
+    "trigger-notification",
+    "unsubscribe-flow"
+  ]
+}

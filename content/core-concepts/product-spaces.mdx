@@ -1,0 +1,18 @@
+---
+title: "Product Spaces"
+description: "Understand how an app or brand connects projects and customer-facing preferences."
+---
+
+A product space represents a customer-facing application or brand within an organization. It gives related projects a common set of notification preference groups and topics.
+
+## Decide what should share a space
+
+Use the same product space when projects should work with the same customer-facing preference categories. Use distinct spaces when separate products or brands need their own choices. A project points to one product space at a time.
+
+For example, a storefront team can associate its order and account projects with a single **Storefront** space. Customers then see categories for Storefront, such as product updates or account reminders. A second brand can define its own categories in a separate space.
+
+## How the space affects a handler
+
+A handler that uses a preference group or topic must use one from its project's product space. Developers use the product space code together with the workspace ID in customer authentication. Reassigning an existing project can reset handler preference settings that are incompatible with the new space.
+
+See [Customer Preferences](/core-concepts/preferences-and-policy) for how these choices affect delivery and [Create and associate a product space](/onboarding/product-spaces) for setup.

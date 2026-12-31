@@ -16,6 +16,13 @@ export const docs = defineDocs({
   },
 });
 
+export const providerGuides = defineDocs({
+  dir: 'provider-guides',
+  docs: {
+    schema: pageSchema,
+  },
+});
+
 export default defineConfig({
   mdxOptions: {
     // MDX options

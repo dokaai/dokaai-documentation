@@ -1,0 +1,42 @@
+---
+title: "Customer Pool examples"
+description: "Build a fixed launch audience and a renewal cohort using customer pool records."
+---
+
+These fictional examples use active customers in one pool.
+
+## Example-1. Invite two accounts to a launch pilot
+
+A team approves two existing customers for a pilot.
+
+| Customer ID | Account | Approved for pilot? |
+| --- | --- | --- |
+| pilot-001 | Demo Account A | Yes |
+| pilot-002 | Demo Account B | Yes |
+| pilot-003 | Demo Account C | No |
+
+Create a [target audience list](/features/customer-pool/target-audience-lists) named **Launch pilot**. Choose **Add customer → From customer pool**, find `pilot-001` and `pilot-002`, and select their checkboxes. Click **Review and add (2)**, review the selection, then click **Submit**.
+
+Check the table for **two members**, Demo Account A and Demo Account B. Select **Launch pilot** as your notification handler's target audience.
+
+New pool customers do not automatically join the pilot. Update the list when approvals change.
+
+## Example-2. Find Business or Enterprise accounts renewing soon
+
+A team wants accounts on either plan renewing in **0 through 30 days**, inclusive. Configure text attribute `plan` and numeric attribute `days_to_renewal` in days. Keep that number current; this rule does not calculate a countdown.
+
+Create an **Upcoming renewals** [cohort](/features/customer-pool/cohorts) with an outer **AND** group. Choose **+ Group** for an **OR** group: `plan` equals `Business` or `plan` equals `Enterprise`. Add two outer **+ Rule** conditions: `days_to_renewal >= 0` and `days_to_renewal <= 30`.
+
+| Account | Plan | Days to renewal | Matches? |
+| --- | --- | --- | --- |
+| renewal-001 | Business | -1 | No |
+| renewal-002 | Business | 0 | Yes |
+| renewal-003 | Enterprise | 15 | Yes |
+| renewal-004 | Enterprise | 30 | Yes |
+| renewal-005 | Business | 31 | No |
+| renewal-006 | Starter | 15 | No |
+| renewal-007 | Enterprise | Missing | No |
+
+Review **Summary**, then open **Sample Data** and click **Fetch sample data**. Expect **three matches**. Click **Save** before using the cohort in a notification handler.
+
+A saved cohort is evaluated during notification processing. Running a query into a target list adds matches without replacing or continuously synchronizing membership. Check its [Client Jobs](/features/client-jobs/cohort-query-jobs) and resulting members. Preview matches do not guarantee delivery: customer status, preferences, and channel configuration also affect sending.

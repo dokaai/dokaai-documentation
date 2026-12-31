@@ -1,0 +1,11 @@
+{
+  "title": "Cohorts",
+  "defaultOpen": false,
+  "pages": [
+    "index",
+    "create-and-edit-cohorts",
+    "build-cohort-queries",
+    "preview-and-validate-queries",
+    "use-cohorts-in-notifications"
+  ]
+}

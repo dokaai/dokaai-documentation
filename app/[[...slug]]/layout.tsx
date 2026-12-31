@@ -1,9 +1,12 @@
-import { ApiSidebarFolder, ApiSidebarSearch } from '@/components/api-sidebar-folder';
+import {
+  ApiSidebarFolder,
+  ApiSidebarSearch,
+} from '@/components/api-sidebar-folder';
 import { source } from '@/lib/source';
 import { DocsFooter } from '@/components/docs-footer';
 import { DocsLayout } from 'fumadocs-ui/layouts/notebook';
 import { baseOptions } from '@/lib/layout.shared';
-import { docsTabs } from '@/lib/docs-tabs';
+import { getDocsTabs } from '@/lib/docs-tabs';
 import { getDocsOnlyPageTree } from '@/lib/page-tree';
 import type { ReactNode } from 'react';
 
@@ -21,8 +24,8 @@ export default async function Layout({
   const resolvedParams = await params;
   const pageTree = source.getPageTree();
   const isApiReferencePage = resolvedParams.slug?.[0] === 'api-reference';
-  const isIntegrationPage = resolvedParams.slug?.[0] === 'integration';
-  const isDocumentationPage = !isApiReferencePage && !isIntegrationPage;
+  const isFeaturesPage = resolvedParams.slug?.[0] === 'features';
+  const isDocumentationPage = !isApiReferencePage && !isFeaturesPage;
   const { nav, ...base } = baseOptions();
 
   return (
@@ -40,7 +43,7 @@ export default async function Layout({
               }
             : undefined
         }
-        tabs={docsTabs}
+        tabs={getDocsTabs(pageTree, source.getPages())}
         tabMode="navbar"
         nav={{ ...nav, mode: 'top' }}
       >

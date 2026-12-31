@@ -1,0 +1,12 @@
+{
+  "title": "Target Audience List",
+  "defaultOpen": false,
+  "pages": [
+    "index",
+    "create-and-edit-lists",
+    "add-and-manage-customers",
+    "import-customers-from-csv",
+    "populate-lists-with-cohort-queries",
+    "use-lists-in-notifications"
+  ]
+}

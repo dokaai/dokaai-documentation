@@ -1,0 +1,21 @@
+---
+title: "Notification Handlers"
+description: "Understand handler configuration, triggering, execution records, and lifecycle inspection."
+---
+
+A notification handler is a reusable workflow for a message such as an order confirmation or a renewal reminder. It brings together the audience, notification type, delivery channels, and message content.
+
+## What a handler defines
+
+| Setting | What it controls |
+| --- | --- |
+| Identity and type | The handler name and key, plus the message purpose, such as **Transactional**, **Service**, or **Marketing**. |
+| Timing and recipient source | A real-time request or a schedule. Real-time handlers can use request recipients or a saved audience. Scheduled handlers use a saved cohort or target list. |
+| Channel and template | The delivery channel, its provider integration, and its published message template. |
+| Preferences | The customer preference group or topic the handler checks on the configured channels, where applicable. |
+
+## From draft to live
+
+A draft is where you assemble the configuration. Move it to **Validated** once it has its required settings, including a published template for every active channel. A validated handler can receive test triggers. Move it to **Live** when it is ready for live execution.
+
+The handler defines what should happen. Its [notification events](/core-concepts/notification-lifecycle-and-events) show what happened during individual runs. Follow [Quickstart](/) to configure and test your first handler.

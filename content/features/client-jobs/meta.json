@@ -1,0 +1,12 @@
+{
+  "title": "Client Jobs",
+  "defaultOpen": false,
+  "pages": [
+    "index",
+    "types",
+    "uploading",
+    "bulk-target-lists",
+    "cohort-query-jobs",
+    "examples"
+  ]
+}

@@ -1,0 +1,25 @@
+---
+title: "API keys (for developers)"
+description: "Create and store DokaAI client credentials for server-to-server requests."
+---
+
+Create a DokaAI client key and secret when your backend needs to call the Nudge API. You can run the dashboard test in [Quickstart](/) without creating credentials.
+
+## Create and store the credentials
+
+1. Select the organization that owns the target project and open its API key settings.
+2. Create a key with a name that identifies the calling application, such as `checkout-notifications`.
+3. Save the client key and secret in your server’s secret manager when they are displayed. DokaAI shows the full secret once.
+
+## Authenticate a server request
+
+Use both headers on requests that support client credentials:
+
+```http
+x-client-key: <client-key>
+x-client-secret: <client-secret>
+```
+
+Call the API from your backend. Keep the secret out of browser code, mobile apps, repositories, and request logs. For a test trigger, use the project ID and notification handler ID in the request path. [Trigger Notification Handler API](/api-reference/notification-handlers/trigger-notification-handler)
+
+If a request is rejected, check both header values and confirm the key belongs to the organization that owns the requested project. To rotate a key, create a replacement, update the backend and verify a request, then revoke the old key. Revoke an exposed key immediately.
