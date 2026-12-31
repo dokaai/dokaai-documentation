@@ -1,6 +1,19 @@
 ---
-title: "Create and Edit Formulas"
-description: "Create and edit computed formulas using the field and function references available in the formula editor."
+title: "Create and edit formulas"
+description: "Name a computed variable, choose its inputs, and update formulas safely."
 ---
 
-Hello world.
+In the channel template, select your input fields, then open **COMPUTED VARIABLES → Add**. Name the attribute and define its calculation using the editor’s fields and functions. Preview the result before saving.
+
+## Rules to follow
+
+- Use a unique name with lowercase letters and single underscores between words. Digits, spaces, capitals, reserved words, and names already used by selected fields are unavailable.
+- Use selected app or custom attributes, dynamic recipient values, shared template values, or other computed formulas.
+- Choose individual values with compatible types. Whole objects and lists cannot be formula inputs.
+- Insert field references from the editor; display names may differ from the underlying keys.
+
+## Change an existing formula
+
+Keep its name when changing only the calculation. If you rename it or remove an input, update dependent formulas and message references. Preview again and check the rendered message.
+
+Next: [preview and validate](/features/computed-formulas/formula-preview-and-validation). For sample expressions, see the separate [examples page](/features/computed-formulas/examples).

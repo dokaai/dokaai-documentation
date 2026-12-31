@@ -1,5 +1,34 @@
 ---
 title: "Using Send Policy in a Handler"
+description: "Connect a handler's notification type, channels, and optional subtype to effective send policy and verify new event outcomes."
 ---
 
-Hello world.
+A handler uses the effective send policy for its notification type and each selected channel. Its optional subtype can identify a DND exception when that type and channel support one.
+
+## 1. Set the handler's purpose
+
+Choose the appropriate [notification type](/features/notification-handler/type): Transactional, Service, or Marketing. Choose a subtype when the message belongs to a defined subtype. Do not classify promotional content as urgent simply to change its timing.
+
+## 2. Review every channel
+
+For each configured channel, read the [effective policy](/api-reference/send-policy/get-send-policy-by-channel-and-notification-type). Confirm its quiet hours, action, fallback time zone, and any matching exception. The same handler can have different outcomes across channels because their policies differ.
+
+Also confirm the handler's recipients, templates, provider integration, and [preference settings](/features/notification-handler/preferences). A valid send policy does not complete those parts of handler setup.
+
+## 3. Trigger a controlled test
+
+Use one test recipient with a known country and time zone. Test mode can send real messages and does not bypass DND, preferences, or contact suppression; explicitly restrict the recipients. Test outside DND, inside DND, and at the end boundary. For Marketing, include the applicable country restriction. If using an exception, test both a matching and a nonmatching channel.
+
+| Timing result | What to expect |
+| --- | --- |
+| Allowed now | The route proceeds to the next processing stage. |
+| `delay` | The route is scheduled for an allowed slot and evaluated again on replay. |
+| `drop` | The route is removed without delayed replay from that decision. |
+
+Inspect the [event's snapshot and results](/features/events/event-details-and-snapshots). A delayed route is not the same as a failed provider send.
+
+## 4. Verify policy changes with a new event
+
+Existing events retain their policy snapshot. After editing the organization policy, handler type, or subtype, create a new event to verify the new settings. An already delayed event is evaluated using its saved policy context when replayed.
+
+See [configuration](/features/send-policy/configuration) for valid windows and [DND exceptions](/features/send-policy/dnd-exceptions) for subtype matching.

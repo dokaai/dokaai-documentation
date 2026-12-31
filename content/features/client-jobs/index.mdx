@@ -1,5 +1,53 @@
 ---
-title: "Overview"
+title: "Client jobs"
+description: "Track customer imports, target-list additions, and cohort queries from Job Status."
 ---
 
-Hello world.
+Client jobs track work that continues in the background, such as importing customers or building a target audience. Use **Job Status** to check progress, investigate failures, and confirm that your audience is ready.
+
+## 1. Open Job Status
+
+In your project, select **Job Status** under **Nudge Service**. Start an import or cohort operation from its customer screen; this page shows the resulting jobs.
+
+<Image
+  src="/images/client-jobs/dokaai-client-jobs-navigation.png"
+  alt="Project navigation with Job Status selected below Notification Handler and Events."
+  width={520}
+  height={296}
+  sizes="(max-width: 260px) 100vw, 260px"
+  figureClassName="mx-auto w-full max-w-[260px]"
+/>
+
+## 2. Find the job
+
+Narrow the list with **Status**, **Job Type**, **Time Range**, or **Job Category**. Use **Search Jobs** for a job ID or the person who initiated it. Select **Clear all** to reset filters, or the refresh icon to check again.
+
+<Image
+  src="/images/client-jobs/dokaai-client-jobs-filters.png"
+  alt="Search Jobs and the Status, Job Type, Time Range, and Job Category filters."
+  width={850}
+  height={230}
+  sizes="(max-width: 425px) 100vw, 425px"
+  figureClassName="mx-auto w-full max-w-[425px]"
+/>
+
+## 3. Open the result
+
+Select a job row to open **Job details**. Check its status, **Latest run**, **Initiated by**, and **Job Type**. Review **Job Attempts** and any linked jobs. Use the panel’s refresh icon to update the result.
+
+<Image
+  src="/images/client-jobs/dokaai-client-jobs-attempt.png"
+  alt="Job Attempts showing an upload with Partial Completed status and its processing duration."
+  width={1124}
+  height={298}
+  sizes="(max-width: 562px) 100vw, 562px"
+  figureClassName="mx-auto w-full max-w-[562px]"
+/>
+
+## 4. Confirm the outcome
+
+For **Partial Completed** or **Failed**, inspect the available error details and download the failed-row file when present. Files are available for up to **five days**; **File Expired** means the download is no longer available.
+
+If an import or query adds customers to a target list, check the linked **Target List Job** records and the list itself. A completed parent job does not confirm that every list addition has finished.
+
+Continue with [job statuses](/features/client-jobs/types), [CSV upload recovery](/features/client-jobs/uploading), or the separate [worked examples](/features/client-jobs/examples).

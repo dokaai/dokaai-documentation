@@ -1,5 +1,28 @@
 ---
-title: "Screens"
+title: "Build a Preference Screen"
+description: "Load customer notification choices, show group and topic controls, and confirm saved changes in your application."
 ---
 
-Hello world.
+Use DokaAI's customer preference APIs to build a notification settings page in your application. The returned group names, topic names, descriptions, and channels provide the content for the screen.
+
+## 1. Load choices for the signed-in customer
+
+Call [Get Customer Preferences](/api-reference/customer-preferences/get-customer-preferences) using customer authentication for the correct product space. Keep service credentials and signing secrets on your server. Show a loading state until the response arrives; an unavailable response is not an empty preference list.
+
+Display each group with its description, overall switch, channel controls, and nested topics. Render the channels returned by the API so the page does not offer unsupported choices. If the response is empty, explain that no notification categories are available.
+
+## 2. Explain inherited restrictions
+
+When a group is off, show its topics as blocked by the group. Keep their saved settings visible so turning the group back on is understandable. Likewise, a disabled group email channel takes precedence over a topic's email setting.
+
+Label controls in customer language, such as “Receive release announcements by email.” Map that positive label carefully: an enabled channel is `true`, but an enabled overall category corresponds to its `is…NotificationOff` field being `false`.
+
+## 3. Save and confirm
+
+Send a minimal group or topic update when the customer changes a control. Prevent duplicate saves for that control while the request is pending. After success, reload the preferences and display the saved result. On failure, retain or restore the previous state and provide a retry.
+
+## 4. Check the complete journey
+
+Verify that a customer can change one channel, stop a topic, stop its parent group, and reopen the page with those choices preserved. Then test a handler that uses the same categories and has channel preference checks enabled.
+
+Use [worked examples](/features/customer-preferences/examples) for the expected routing. A signed [unsubscribe link](/features/unsubscribe-flow/basic-flow) has a different purpose and does not replace this authenticated settings page.

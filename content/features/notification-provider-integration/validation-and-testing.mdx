@@ -1,5 +1,43 @@
 ---
 title: "Validation and Testing Before Saving"
+description: "Use a controlled test recipient, interpret provider validation, and verify the full notification workflow."
 ---
 
-Hello world.
+Integration validation checks provider configuration before it is saved. For email, SMS, and push, creating an integration or changing its credentials also attempts a real test notification.
+
+## Prepare a test destination
+
+| Channel | Test destination |
+| --- | --- |
+| Email | A valid mailbox you control. |
+| SMS | A phone number you control in full international format, including `+` and country calling code. |
+| Push | A valid device token for the application and provider being configured. |
+| In-app or WhatsApp | The integration validation flow does not send a channel test message; verify through a configured handler separately. |
+
+## Validate and save
+
+Enter the provider's required fields and the relevant test destination, then complete validation. Read the returned message before saving. Missing credential fields, unsupported fields, invalid recipients, and provider errors must be corrected first. Providers marked unpublished cannot be validated.
+
+<Image
+  src="/images/notification-provider-integration/dokaai-provider-sendgrid-create.png"
+  alt="SendGrid setup form with required credential and sender fields above the Test and Install action."
+  width={1682}
+  height={1724}
+  sizes="(max-width: 600px) 100vw, 600px"
+  figureClassName="mx-auto w-full max-w-[600px]"
+/>
+
+Use the provider's setup guide in the [integration directory](/integration) to check account permissions, sender configuration, and any provider-side restrictions. A test may consume provider quota or incur provider charges.
+
+## Verify the complete workflow
+
+After saving, configure the integration on a handler channel with a published template and send to a controlled recipient. Inspect the [event stages](/features/events/execution-and-channel-results), then confirm receipt in the mailbox, device, or application. Integration validation does not test your handler's audience rules, variable mapping, or customer preferences.
+
+| Result | Next step |
+| --- | --- |
+| Credential validation fails | Check the provider fields, account permissions, and sender settings. |
+| Recipient validation fails | Correct the mailbox, full phone number, or device token. |
+| Test accepted but nothing appears | Check provider activity and destination filters, then verify the recipient belongs to the expected application/account. |
+| Handler skips a channel | Check the published template, preferences, and routing in the event. |
+
+Avoid repeatedly retrying an unchanged failure. Correct the reported cause and run one controlled test again.

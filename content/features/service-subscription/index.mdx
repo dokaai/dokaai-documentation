@@ -1,5 +1,35 @@
 ---
-title: "Overview"
+title: "Service Subscription"
+description: "Subscribe your organization to a service, enable it in a project, and understand pause and resume controls."
 ---
 
-Hello world.
+Service access has two levels: the organization subscribes to a service, then each project enables it. For Nudge, both levels must allow execution before you can send notifications.
+
+## 1. Check the organization
+
+Select the intended organization and review its services. Subscribe to the service if it has not been added; resume it if its billing is paused. An active subscription makes the service available for project setup.
+
+<Image
+  src="/images/service-subscription/dokaai-service-subscription-organization-services.png"
+  alt="Organization Services showing Nudge as Subscribed with the Pause billing control."
+  width={1682}
+  height={780}
+  sizes="(max-width: 736px) 100vw, 736px"
+  figureClassName="mx-auto w-full max-w-[736px]"
+/>
+
+Follow [organization services](/features/service-subscription/organization-services) for the available operations and status checks.
+
+## 2. Enable the project
+
+Select the project that will own the notification workflow and enable the service there. Organization subscription alone does not enable every project. Review both the organization and project billing status before continuing.
+
+See [project services](/features/service-subscription/project-services), then [connect a provider](/features/notification-provider-integration) and [create a handler](/features/notification-handler).
+
+## 3. Pause and resume deliberately
+
+An organization pause affects the service across its projects. A project pause applies to that project. Pausing Nudge blocks new execution at the relevant checks; it does not recall messages already handed to a provider.
+
+Before using pause during maintenance, read [the impact of pausing a service](/features/service-subscription/pausing-service), including how to check skipped schedules and resume safely.
+
+Service enablement and billing-pause controls do not specify your plan price, credits, or refund terms. Review the [service usage summary](/api-reference/subscription/get-service-plan-usage-summary) for the account's reported usage.

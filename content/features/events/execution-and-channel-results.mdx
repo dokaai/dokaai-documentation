@@ -1,6 +1,41 @@
 ---
 title: "Execution and Channel Results"
-description: "Explore the Trigger, Routing, Template, and Delivery stages and the available per-channel results in the Beta event inspection interface."
+description: "Read trigger, routing, template, and delivery summaries to distinguish skipped recipients from failed sends."
 ---
 
-Hello world.
+Read execution stages in order to locate where the run diverged from your expectation. Stage summaries can report `success`, `partial`, `failed`, or `skipped`; the available counts explain what that result means.
+
+## Follow the stages
+
+| Stage | Inspect | Typical next step |
+| --- | --- | --- |
+| Trigger | Mode, overrides, skip reason, template availability, and warnings. | Correct the trigger or publish the required channel template. |
+| Recipient preference and routing | Resolved recipients, dropped reasons, channel routes, and send-policy delays. | Check audience criteria, customer preferences, contact details, and timezone policy. |
+| Template mapping | Input, mapped, dropped, and unprocessed counts for each channel. | Correct missing or invalid template inputs and review reported drop reasons. |
+| Delivery | Input, delivered, skipped, failed, and provider error details for each channel. | Check the affected integration and provider response. |
+
+Counts refer to the stage and channel being shown. A person routed to both email and SMS can contribute to both channels, so channel totals are not a count of distinct people.
+
+<Image
+  src="/images/events/dokaai-event-delivery-diagnostics.png"
+  alt="Delivery stage diagnostics with Email Success, one input and one delivered result, and zero failed, skipped, or dropped results."
+  caption="Recorded delivery-stage results for a test event."
+  width={2384}
+  height={1004}
+  sizes="(max-width: 768px) 100vw, 795px"
+  figureClassName="mx-auto w-full max-w-[794.88px]"
+/>
+
+## Interpret partial or missing results
+
+Inspect each enabled channel. Email can succeed while SMS fails, or some recipients can be removed before delivery because they have opted out or lack valid contact data. A policy delay is different from a template error or provider rejection.
+
+Optional counts or stages may not be available for every run. Wait for processing to finish and refresh the event before concluding that an absent result is final. The delivery count reflects the delivery-stage result; confirm receipt or read status in the destination or provider tooling where supported.
+
+## Example-1. Email succeeds for only part of the audience
+
+Suppose a template summary shows 10 inputs, 8 mapped recipients, and 2 dropped recipients. If delivery then shows 8 successful results, investigate the two template drops first. Retrying all 10 recipients could resend to the eight that already succeeded.
+
+Inspect the reported error class, code, and message. For provider rate limits, read any supplied retry timing before sending again. For missing template data, correct the data or template and test with a controlled recipient.
+
+See [template validation](/features/templates/template-preview-and-validation), [provider testing](/features/notification-provider-integration/validation-and-testing), and [send policy](/features/send-policy) for the corresponding fixes.

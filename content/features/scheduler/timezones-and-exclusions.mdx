@@ -1,6 +1,29 @@
 ---
 title: "Timezones and Exclusions"
-description: "Review schedule timezone selection and the excluded dates configured for recurring notifications."
+description: "Choose an unambiguous schedule timezone and understand the current limitation of excluded dates."
 ---
 
-Hello world.
+The schedule timezone gives meaning to recurring local times and calendar-day boundaries. Choose the timezone for the business workflow, then check how its dates relate to recipients' local time.
+
+## Choose a timezone
+
+Use a recognized timezone name such as `Asia/Kolkata` or `America/New_York`. Invalid timezone names are rejected. Prefer a region name to a fixed offset when the workflow follows a local clock that can change for daylight saving.
+
+For a fixed occurrence, verify the timestamp's actual offset. For example, `2027-01-15T09:00:00+05:30` and `2027-01-15T03:30:00Z` represent the same instant. Changing a display timezone does not create an additional occurrence.
+
+The handler schedule determines when processing starts. The recipient's timezone and configured [send policy](/features/send-policy) can independently delay or block a channel; scheduling at 09:00 in one timezone does not mean every recipient receives the message at their own 09:00.
+
+## Excluded-date limitation
+
+Excluded dates can be saved with a schedule, but the current scheduled execution path does not apply them to skip notifications. Do not rely on this field for holidays, blackout dates, or other days on which sending must stop.
+
+For a short calendar, use a [multiple-date schedule](/features/scheduler/one-time-and-multiple-date-schedules) containing only the intended dates. For an ongoing schedule, change its recurrence or move the handler to `draft` before the unwanted occurrence, then verify its saved state. Moving to draft removes scheduled work; it does not recall notifications already being processed or delivered. Review the schedule before making the handler live again.
+
+## Check before activation
+
+- Confirm the timezone and the next intended local date and time.
+- Review dates around daylight-saving changes when the selected zone observes them.
+- Check the recurring end boundary and any explicit dates that could already be past.
+- Verify the first occurrence in [event history](/features/events) and inspect policy delays separately from schedule timing.
+
+If the observed time differs, compare the schedule timezone, timestamp offset, and event creation time before editing the recurrence.

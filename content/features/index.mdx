@@ -1,5 +1,35 @@
 ---
-title: "Overview"
+title: "DokaAI Features"
+description: "Set up notification delivery, prepare your audience, create messages, and follow each send through its results."
 ---
 
-Hello world.
+Use these guides to configure a notification workflow from customer data to delivery results. Start with the task you need to complete, or follow the setup order below for a new project.
+
+## Set up delivery
+
+1. [Enable the service](/features/service-subscription) for your organization and project.
+2. [Connect a notification provider](/features/notification-provider-integration) for each channel you plan to use.
+3. [Review send policy](/features/send-policy) for sending windows and the rules that apply to your notifications.
+
+## Prepare your audience
+
+| Guide | What you can do |
+| --- | --- |
+| [Customer pools](/features/customer-pool) | Add customers, build cohorts, and create target audience lists. |
+| [Customer attributes](/features/customer-attributes) | Define business fields, populate customer values, and use them in audience rules. |
+| [Client jobs](/features/client-jobs) | Import records, process bulk audiences, and review failed rows. |
+| [Customer preferences](/features/customer-preferences) | Organize groups and topics and save customer channel choices. |
+| [Unsubscribe flow](/features/unsubscribe-flow) | Let recipients stop notifications at the supported scope. |
+
+## Create and send a notification
+
+A [notification handler](/features/notification-handler) brings together the recipients, channels, templates, and sending rules for one notification workflow.
+
+1. [Create the handler](/features/notification-handler/create-notification) and select its audience and channels.
+2. [Write the templates](/features/templates), map their inputs, and preview the message. Use [computed formulas](/features/computed-formulas) when a message needs a calculated value.
+3. [Test the notification](/features/trigger-notification/test-and-live-sends) with controlled recipients and inspect its results.
+4. Trigger a live notification through the [API](/features/trigger-notification), or configure a [schedule](/features/scheduler).
+
+## Check the outcome
+
+Open [notification events](/features/events) to inspect the execution, channel results, and available delivery information. An accepted trigger request is the start of processing; check the event before deciding whether to retry.

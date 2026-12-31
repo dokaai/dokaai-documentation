@@ -1,5 +1,33 @@
 ---
-title: "Overview"
+title: "Unsubscribe Flow"
+description: "Let recipients stop messages through a contact-specific unsubscribe link and understand the scope of their choice."
 ---
 
-Hello world.
+An unsubscribe link lets a recipient stop messages to the contact address used for delivery. DokaAI generates a signed link for that contact and offers the available handler, topic, group, or product-space choices.
+
+## 1. Add the unsubscribe variable
+
+For a Marketing Email template, select the **Unsubscribe URL** system variable and place it in a visible unsubscribe link in the message body, outside conditional or repeated content. Marketing Email content updates require that selection and a valid link placement. Use the template editor's variable insertion so the stored placeholder matches the selected variable.
+
+<Image
+  src="/images/unsubscribe-flow/dokaai-unsubscribe-system-variable.png"
+  alt="System variables panel showing Unsubscribe URL as available with its unsubscribe_url placeholder."
+  width={821}
+  height={312}
+  sizes="(max-width: 640px) 100vw, 441px"
+  figureClassName="mx-auto w-full max-w-[440.64px] sm:w-[59.832%]"
+/>
+
+Use a handler associated with the intended product space. The generated link is specific to the recipient and message context; do not copy a test recipient's link into a shared template.
+
+## 2. Check the recipient journey
+
+Send a test email to an address you control and open its unsubscribe link. Test mode can send real messages and applies the same contact suppression checks, so explicitly restrict the recipients. The choices identify the product space and show a masked contact address. Opening the page loads choices; a separate submission activates the selected opt-out.
+
+The available choices depend on the handler's group and topic. Follow the [basic flow](/features/unsubscribe-flow/basic-flow) to check each scope and the email one-click behavior.
+
+## 3. Verify future routing
+
+After confirming the choice, send another small test through the same Marketing Email context and inspect its [event results](/features/events). Matching contact opt-outs are checked independently of customer group/topic preference settings.
+
+Unsubscribing does not delete the customer or remove their contact details. Turning a customer preference back on does not clear a contact opt-out. See [notification controls](/features/unsubscribe-flow/notification-controls) for the relationship between preferences, contact suppression, and send policy.

@@ -1,6 +1,31 @@
 ---
-title: "Publishing and Updates"
-description: "Understand saving, publishing, unpublishing, and editing published templates, including the channel-specific WhatsApp approval flow."
+title: "Template Publishing and Updates"
+description: "Publish complete templates, understand edit restrictions, and replace content used by a notification handler."
 ---
 
-Hello world.
+Saving a template keeps its content; publishing makes it eligible for handler execution. Each active channel needs a published template before the handler can be validated or made live.
+
+## Publish a template
+
+Save the content and resolve its validation errors, then publish it. Marketing email must include the unsubscribe system variable. A template associated with provider approval state is also checked during publication; inspect its provider status before proceeding.
+
+WhatsApp approval is separate from saving a DokaAI draft. Submit or synchronize the provider template through its supported integration workflow and resolve rejection feedback. Pending provider templates cannot be edited.
+
+## Update published content
+
+Published templates cannot be edited directly. Choose one of these workflows:
+
+- Create a replacement template in the same channel, review it, and publish it when ready.
+- Unpublish an existing template when allowed, edit and save it, then publish it again.
+
+For a live handler, move it to `draft` before publishing changed content. Publish the replacement, validate the handler, test with controlled recipients, and return it to `live` after checking the results. Moving to draft stops new live use and removes scheduled work; it does not recall an execution already in progress. Review the schedule before reactivation. If the workflow cannot be interrupted, first verify equivalent content on a separate test handler.
+
+Unpublishing can be rejected when it would remove the remaining published template required by a validated or live handler. Prepare replacement content first, or move the handler to draft before changing an otherwise required template.
+
+When multiple active, published templates exist in one channel, execution selects the newest by creation time. Publishing a newer replacement can therefore change subsequent executions; complete the controlled update workflow before reopening live traffic.
+
+## Verify the result
+
+Check the published content and send a test. Inspect the actual message and event before resuming normal use. Changing a template does not recall messages already sent.
+
+If a change is wrong, correct it through the same supported publishing workflow and test again. Do not assume the editor provides an automatic version rollback. For a handler's own draft, validated, and live states, see [notification handlers](/features/notification-handler).

@@ -1,5 +1,43 @@
 ---
-title: "Overview"
+title: "Notification Events"
+description: "Trace a notification run from its trigger through recipient routing, template mapping, and channel results."
 ---
 
-Hello world.
+A notification event records a handler run and the execution information available for it. Use events to confirm what was requested, which configuration was captured, and where recipients were delivered, delayed, skipped, or failed.
+
+## 1. Find the run
+
+Open the intended project and handler's event history. Match the event to the send you are investigating using its ID, mode, and creation time. Keep test and live runs separate when comparing results. See [browse notification events](/features/events/browse-notification-events).
+
+<Image
+  src="/images/events/dokaai-notification-event-history.png"
+  alt="Event history table with handler, notification kind, test or live mode, creation date, and per-channel notification counts."
+  caption="Project event history showing test and live runs."
+  width={2680}
+  height={1452}
+  sizes="(max-width: 768px) 100vw, 795px"
+  figureClassName="mx-auto w-full max-w-[794.88px]"
+/>
+
+## 2. Check the captured configuration
+
+Open the event details and review the request overrides and handler execution snapshot when present. The snapshot records the configuration for that run; today's handler settings can differ. See [event details and snapshots](/features/events/event-details-and-snapshots).
+
+## 3. Follow execution in order
+
+Read the trigger, recipient preference and routing, template mapping, and delivery summaries. Locate the first error or unexpected drop, then inspect the affected channel. A skipped recipient may reflect a preference or send-policy decision rather than a provider failure.
+
+<Image
+  src="/images/events/dokaai-event-delivery-diagnostics.png"
+  alt="Stage diagnostics showing Trigger, Routing, Template, and Delivery, with an Email delivery result and input, delivered, failed, skipped, and dropped counts."
+  width={2384}
+  height={1004}
+  sizes="(max-width: 768px) 100vw, 795px"
+  figureClassName="mx-auto w-full max-w-[794.88px]"
+/>
+
+## 4. Correct and verify
+
+Correct the relevant handler configuration, customer data, template, or integration and run a controlled test. Inspect the new event before repeating a live send: retrying a whole audience can resend to recipients that already succeeded.
+
+Event status is a summary of processing. A completed event does not by itself prove every recipient received or read a message. Use [execution and channel results](/features/events/execution-and-channel-results) to interpret counts and errors, and provider-side activity when further delivery confirmation is needed.

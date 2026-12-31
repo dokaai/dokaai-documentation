@@ -1,6 +1,25 @@
 ---
 title: "Customer Preferences"
-description: "Understand who receives a notification, which communication choices apply, and what send rules control."
+description: "Understand how customer choices for a product space affect notification groups, topics, and channels."
 ---
 
-Hello world.
+Customer preferences let a customer choose which notification categories and channels they want to receive for a product. These choices are organized within a [product space](/core-concepts/product-spaces).
+
+## Groups, topics, and channels
+
+A **group** describes a category such as **Product updates**. A **topic** is a narrower choice in that group, such as **Release announcements**. Choose the channels customers should be able to control for each category.
+
+<Image
+  src="/images/customer-preferences/dokaai-create-preference-group.png"
+  alt="Create New Preference Group dialog with fields for a name and description and choices for supported channels."
+  width={1200}
+  height={933}
+  sizes="(max-width: 600px) 100vw, 600px"
+  figureClassName="mx-auto w-full max-w-[600px]"
+/>
+
+## How preferences affect delivery
+
+Connect the handler to its group or topic and enable preference checks for the relevant channels. A customer's disabled group or group channel also applies to its topics. For example, a customer who disables Email for **Product updates** won't receive **Release announcements** by Email even if the topic has Email enabled.
+
+Preferences represent the customer's communication choices. [Send policy](/core-concepts/send-policy) applies organization timing rules, and contact-level unsubscribe settings can also affect delivery. See [Groups and Topics](/features/customer-preferences/groups-and-topics) to configure preference categories.

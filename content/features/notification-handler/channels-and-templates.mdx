@@ -1,5 +1,30 @@
 ---
-title: "Channels and Templates"
+title: "Handler Channels and Templates"
+description: "Connect delivery channels to provider integrations and publish the content required for handler validation."
 ---
 
-Hello world.
+A handler's channel configuration connects a delivery channel to its provider settings and message templates. Configure only the channels needed for this notification.
+
+## 1. Add and configure a channel
+
+Open the handler and add the relevant channel, such as email, SMS, push, WhatsApp, or in-app. Choose the configured [provider integration](/features/notification-provider-integration) for that channel and complete its sender or delivery settings.
+
+Keep one channel configuration per channel type. Check that the integration belongs to the project's organization and supports the selected channel.
+
+## 2. Create the channel content
+
+Create a template within the channel. Supply its content and select the customer, request, or computed values it needs. The content must match the channel: an email template cannot be attached as an SMS template.
+
+Follow [create and edit templates](/features/templates/create-and-edit-templates), then review [preview and validation](/features/templates/template-preview-and-validation).
+
+## 3. Publish and validate
+
+Publish a complete template for every active channel. Handler validation requires at least one active channel and a published template on each active channel. For marketing email, include the **Unsubscribe URL** system variable. WhatsApp templates may also need provider approval.
+
+## 4. Test the selected channels
+
+Trigger a test to controlled recipients with valid contact details for those channels. Check each channel's outcome in the event, including any skipped or failed deliveries.
+
+To limit an individual trigger to selected configured channels, use `enabledOnlyChannels` in the [trigger payload](/features/trigger-notification/payload-and-overrides). This does not create a channel or supply a missing published template.
+
+Review [publishing and updates](/features/templates/publishing-and-updates) before changing content used by a live handler.

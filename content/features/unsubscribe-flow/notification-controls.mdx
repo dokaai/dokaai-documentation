@@ -1,5 +1,32 @@
 ---
-title: "How Dokaai Controls Notifications"
+title: "How DokaAI Controls Notifications"
+description: "Distinguish customer preferences, contact opt-outs, and send-policy decisions when investigating a notification."
 ---
 
-Hello world.
+Several controls can affect the same notification. Check each control's scope when a recipient receives no message or when changing a preference appears to have no effect.
+
+| Control | What it decides |
+| --- | --- |
+| Handler recipients | Who is considered for the notification. |
+| Customer preferences | Whether a customer's group/topic channel choice permits routing, when the handler applies those checks. |
+| Contact opt-out | Whether the destination contact is suppressed for the matching handler, topic, group, or product-space scope. |
+| Send policy | Whether the route can proceed now, must wait, or is dropped because of an applicable timing rule. |
+| Provider delivery | Whether the configured provider accepts and delivers the message. |
+
+## Contact identity matters
+
+Marketing Email and SMS contact suppression is evaluated using the actual destination contact. Two customer records sharing the same address can therefore share the same matching contact opt-out. Creating a second customer record does not reset that contact's choice. This contact suppression check does not apply to Transactional or Service messages.
+
+The scope also includes the organization, product space, and channel. Stopping email is not a universal off switch for every channel and product space. A handler-level opt-out is narrower than the product-space-wide option.
+
+## Preferences do not clear an unsubscribe
+
+A handler set to `no_preference` skips group/topic preference checks; it does not remove a matching Marketing contact opt-out. Similarly, setting a group email preference to true does not reactivate an opted-out contact.
+
+The documented unsubscribe actions stop messages. Do not implement a resubscribe control by merely setting customer preferences to true.
+
+## Investigate a missing notification
+
+Confirm the destination and handler category, then inspect [event results](/features/events/execution-and-channel-results). Check whether a customer preference excluded the route, a contact opt-out suppressed it, a [send-policy rule](/features/send-policy) delayed or dropped it, or a provider reported a delivery problem.
+
+An accepted trigger request does not establish that every recipient received a message. Keep the event identifier for investigation without copying recipient-specific unsubscribe URLs into logs.

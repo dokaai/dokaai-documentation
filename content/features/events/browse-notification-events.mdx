@@ -3,4 +3,38 @@ title: "Browse Notification Events"
 description: "Browse a handler's notification events and review the reported mode, status, recipient counts, and channel summaries."
 ---
 
-Hello world.
+Start with the handler that produced the notification. Its event history lets you compare runs without confusing a test send with a scheduled or live production send.
+
+## Find the event
+
+1. Select the intended project and notification handler, then open its event history.
+2. Locate the run by creation time and compare its idempotency key with the trigger response. Use the event ID from the event list to open its details.
+3. Check the mode and handler identity before interpreting counts. A test run can use different recipients or overrides.
+4. Open the matching event and follow its [execution stages](/features/events/execution-and-channel-results).
+
+<Image
+  src="/images/events/dokaai-notification-event-history.png"
+  alt="Project event list showing handler names, Marketing kind, Test and Live modes, creation dates, and Email and SMS notification counts."
+  width={2680}
+  height={1452}
+  sizes="(max-width: 768px) 100vw, 795px"
+  figureClassName="mx-auto w-full max-w-[794.88px]"
+/>
+
+For an API integration, use [List Notification Handler Events](/api-reference/notification-handlers/get-notification-handler-events-by-handler-id) and [Get Notification Handler Event](/api-reference/notification-handlers/get-notification-handler-event-by-id). List results are paginated; inspect additional pages when looking for an older run.
+
+## Read event status
+
+| Status | What it tells you |
+| --- | --- |
+| `pending` | Processing has not yet advanced to an in-progress result. |
+| `in_progress` | The event is being processed. |
+| `completed` | Event processing has completed; inspect stage and channel outcomes. |
+| `failed` | The event reported a failure. Read the available error before retrying. |
+| `skipped` | The event was skipped. Inspect the trigger or execution reason. |
+
+Execution details can be absent while a run is pending, and older events may not contain all of the current detail fields. Missing detail is not a successful delivery result.
+
+If you cannot find a run, verify project, handler, time, and access permissions, then check whether the trigger request was accepted. An invalid trigger can fail before there is an event to inspect.
+
+Keep event IDs when reporting a problem. Share a redacted error summary instead of customer payloads or full event JSON.

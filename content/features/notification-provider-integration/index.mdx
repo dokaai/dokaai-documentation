@@ -1,5 +1,33 @@
 ---
-title: "Overview"
+title: "Notification Provider Integrations"
+description: "Connect a delivery provider, validate its settings, and select it for a notification channel."
 ---
 
-Hello world.
+Provider integrations connect your DokaAI organization to the services that deliver notifications. Each integration belongs to one provider and channel; a notification handler selects integrations for its enabled channels.
+
+## 1. Choose a provider
+
+Open your organization's notification provider integrations and choose a provider for the channel you need. Use the [integration directory](/integration) to check availability and read the provider's setup guide. You need permission to manage integrations in that organization.
+
+<Image
+  src="/images/notification-provider-integration/dokaai-provider-directory-push.png"
+  alt="Select a provider dialog filtered to Push, showing Firebase Cloud Messaging, Expo, and APNS."
+  width={1200}
+  height={1100}
+  sizes="(max-width: 600px) 100vw, 600px"
+  figureClassName="mx-auto w-full max-w-[600px]"
+/>
+
+## 2. Configure and validate
+
+Enter a recognizable integration name and the provider-specific fields shown in the form. Prepare a test destination you control: creating an email, SMS, or push integration can send a real test notification. Correct validation errors before saving. See [create and update integrations](/features/notification-provider-integration/create-and-update).
+
+## 3. Select it for a handler
+
+Open the intended [notification handler](/features/notification-handler) and configure the matching channel with the integration and a published template. Review the organization's [default integration](/features/notification-provider-integration/default-integrations) before changing routing used by other handlers.
+
+## 4. Check an actual notification
+
+Trigger the handler for a controlled recipient and inspect its [event results](/features/events). A saved integration confirms configuration, while a handler test also checks recipient selection, template data, preferences, and routing. Provider acceptance alone does not prove that the recipient saw the message.
+
+Keep credentials private. Follow [credential security](/features/notification-provider-integration/credential-security) when updating or rotating them, and [validation and testing](/features/notification-provider-integration/validation-and-testing) when a test fails.

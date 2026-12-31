@@ -1,5 +1,33 @@
 ---
 title: "Integration Directory"
+description: "Find providers by channel and use their current availability and configuration requirements to plan an integration."
 ---
 
-Hello world.
+The [integration directory](/integration) lists notification providers by channel. Open a provider to see its identifier, availability, configuration fields, and setup guide.
+
+## Choose the right provider
+
+1. Choose the delivery channel required by your notification workflow.
+2. Find a provider for which your team has an account and permission to send.
+3. Check its availability. Published and beta providers can be delivery candidates; an unpublished provider cannot be validated for a new integration.
+4. Read the setup guide and prepare the required credential, sender, and application settings before opening the integration form.
+
+<Image
+  src="/images/notification-provider-integration/dokaai-provider-directory-push.png"
+  alt="Dashboard provider picker with channel filters and the available Push provider choices."
+  caption="The dashboard provider picker, filtered to Push."
+  width={1200}
+  height={1100}
+  sizes="(max-width: 600px) 100vw, 600px"
+  figureClassName="mx-auto w-full max-w-[600px]"
+/>
+
+The provider ID identifies the provider implementation. The integration ID identifies your organization's saved connection to that provider. Use the integration when configuring a handler; two integrations can use the same provider with different account settings.
+
+## Use current provider details
+
+Provider fields differ. A sender address needed for one email provider does not replace an account key required by another, and device-token requirements differ from email recipients. Follow the selected provider's displayed schema rather than copying another provider's form.
+
+If the directory reports that provider details are unavailable, retry later. That message does not establish that your saved integrations have stopped delivering. Inspect an affected handler's [events](/features/events) to investigate actual delivery.
+
+Continue with [create and update integrations](/features/notification-provider-integration/create-and-update), then [validate the connection](/features/notification-provider-integration/validation-and-testing).

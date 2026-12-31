@@ -3,4 +3,40 @@ title: "Recurring Schedules"
 description: "Explore daily, weekly, and monthly recurrence options and the start and end settings used when configuring a notification schedule."
 ---
 
-Hello world.
+Use a recurring schedule when the same timing rule should run repeatedly. DokaAI accepts cron or recurrence-rule (RRULE) expressions; a recurring schedule needs at least one valid recurrence entry.
+
+## Configure the recurrence
+
+1. Open the schedule for the intended scheduled handler and choose recurring timing.
+2. Select the timezone and the daily, weekly, or monthly rule that matches the task.
+3. Review the start date and set an end date if the sequence should stop. An end date must be in the future and later than the start date when saving.
+4. Save and reopen the schedule to verify the rule and dates, then make the handler live when its audience and templates are ready.
+5. Inspect the first [notification event](/features/events) before using the recurrence for a broad audience.
+
+<Image
+  src="/images/scheduler/dokaai-scheduler-recurring.png"
+  alt="Recurring schedule form with UTC selected, a campaign start date, Never end or End date options, and daily repeat settings."
+  caption="Recurring setup with the time zone selected; complete the repeat interval and execution time before saving."
+  width={1348}
+  height={1859}
+  sizes="(max-width: 600px) 100vw, 600px"
+  figureClassName="mx-auto w-full max-w-[600px]"
+/>
+
+For cron schedules, start and end dates delimit calendar days in the selected timezone. RRULE expressions carry their own recurrence details; keep their start and end constraints consistent with the configured schedule. Do not assume that separate date fields repair an expression with the wrong boundaries.
+
+## Example-1. Weekly account summary
+
+For a summary every Monday at 09:00 in `Asia/Kolkata`, a cron recurrence is:
+
+```text
+0 9 * * 1
+```
+
+The five fields mean minute, hour, day of month, month, and day of week. Within the active schedule dates, this selects Monday at 09:00 in the configured timezone. Confirm that Monday is the intended business day and that the handler's audience remains appropriate for later runs.
+
+## Review calendar boundaries
+
+For a monthly reminder, decide how months without the requested day should behave. A rule for the 31st is not equivalent to “the last day of every month.” For timezones with daylight-saving changes, review occurrences around the clock change before relying on a local-time rule.
+
+Use [explicit dates](/features/scheduler/one-time-and-multiple-date-schedules) for a short sequence with irregular dates. Read [timezones and exclusions](/features/scheduler/timezones-and-exclusions) before planning holiday exclusions; saved excluded dates currently do not suppress execution.

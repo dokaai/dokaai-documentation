@@ -1,5 +1,50 @@
 ---
 title: "Groups and Topics"
+description: "Create customer-facing notification categories and connect the correct product-space group or topic to a handler."
 ---
 
-Hello world.
+A group is a broad notification category. A topic is a narrower category inside that group. Customers can make choices at either level, including individual channel choices.
+
+## 1. Choose a useful hierarchy
+
+Use categories a customer can recognize. For example, a **Product updates** group could contain **Release announcements** and **Product tips** topics. Describe the content customers will receive rather than internal team names or campaign IDs.
+
+Groups are associated with the product space of the project used to create them. Confirm that project before creating or editing a group; the same organization can contain several product spaces.
+
+## 2. Create the group and topics
+
+Use [Create Notification Group](/api-reference/notification-groups/create-notification-groups) to provide the name, optional description, and channel list.
+
+<Image
+  src="/images/customer-preferences/dokaai-create-preference-group.png"
+  alt="Create New Preference Group dialog with a name, description, and Email, SMS, Push, WhatsApp, and In App channel choices."
+  width={1200}
+  height={933}
+  sizes="(max-width: 600px) 100vw, 600px"
+  figureClassName="mx-auto w-full max-w-[600px]"
+/>
+
+Then use [Add Notification Topic to Group](/api-reference/notification-groups/add-notification-topic-to-group) to add each topic and its channels.
+
+<Image
+  src="/images/customer-preferences/dokaai-create-preference-topic.png"
+  alt="Create preference topic dialog within a parent group, with topic name, description, and supported channel choices."
+  width={1200}
+  height={933}
+  sizes="(max-width: 600px) 100vw, 600px"
+  figureClassName="mx-auto w-full max-w-[600px]"
+/>
+
+Read back the [group](/api-reference/notification-groups/notification-group) and its [topics](/api-reference/notification-groups/notification-topics-in-group). Check names and channel coverage before exposing them to customers. Active groups and topics appear in the customer preference response.
+
+## 3. Connect a handler
+
+Set the handler's preference type to `group` for a group-wide choice, or `topic` for a specific topic. A topic preference requires both its topic and parent group. Enable the preference check for each relevant handler channel.
+
+Keep handler channels within the channels covered by the selected categories. A channel outside their scope is not automatically protected by a group/topic preference check.
+
+## 4. Check the hierarchy
+
+For channels evaluated against preferences, an off switch at either level blocks the route. A topic's enabled channel does not override a disabled parent group or parent channel. Test a parent-off case as well as a topic-off case before launch.
+
+See [preference choices](/features/customer-preferences/preference-choices) for the saved fields and [examples](/features/customer-preferences/examples) for expected outcomes.

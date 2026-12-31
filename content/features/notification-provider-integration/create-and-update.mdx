@@ -1,5 +1,35 @@
 ---
 title: "Create and Update Integrations"
+description: "Save provider credentials and sender settings, test a connection, and safely update an existing integration."
 ---
 
-Hello world.
+Create an integration in the organization that owns the notification workflow. Have the provider account, required credentials, and a test destination ready before starting.
+
+## Create an integration
+
+1. Open the organization's notification provider integrations and choose the provider. Check its [directory entry](/features/notification-provider-integration/integration-directory) for availability and required settings.
+2. Enter an integration name that distinguishes its purpose, such as `Customer updates email`. Add an optional description for your team.
+3. Complete the provider's credential and sender fields. Supply only fields requested for that provider; required fields and read-only fields differ between providers.
+4. Enter a test recipient for email, SMS, or push. Use a destination you control because validation can send a real message.
+5. Save after validation succeeds. Confirm the saved provider and channel, then select the integration in the appropriate [handler channel](/features/notification-handler/channels-and-templates).
+
+<Image
+  src="/images/notification-provider-integration/dokaai-provider-sendgrid-create.png"
+  alt="Empty SendGrid integration form with integration name, API key, sender address, sender name, and Test and Install."
+  width={1682}
+  height={1724}
+  sizes="(max-width: 600px) 100vw, 600px"
+  figureClassName="mx-auto w-full max-w-[600px]"
+/>
+
+The first integration for a channel becomes the organization's default when that channel has no default. Review this selection before sending live notifications.
+
+## Update an integration
+
+Open the saved integration, change its name, description, or editable credential fields, and save. Secure fields may appear as `***`; leaving that mask unchanged preserves the stored value. Read-only provider fields are maintained by DokaAI.
+
+Changed credentials are validated again and can send another test message. A name or description change alone does not require a credential test. To use a different provider, create another integration and update the handler's channel selection.
+
+After a credential change, send a controlled handler notification and inspect its [event](/features/events). Keep the previous provider credential usable until the replacement is verified, then revoke it in the provider account if it is no longer needed.
+
+For failures, follow [validation and testing](/features/notification-provider-integration/validation-and-testing). A rejected save is not confirmation that the new credentials are in use; reopen the integration and check the saved configuration.

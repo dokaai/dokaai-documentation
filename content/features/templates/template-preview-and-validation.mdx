@@ -1,6 +1,39 @@
 ---
 title: "Template Preview and Validation"
-description: "Review template previews, sample variable values, and validation feedback before saving or publishing notification content."
+description: "Review representative message values, resolve template validation errors, and verify a controlled send before using a template."
 ---
 
-Hello world.
+Review both the message content and the data it needs before publishing. A rendered preview checks the message; a controlled send checks the configured workflow and delivery destination.
+
+## 1. Review representative values
+
+Use sample data that resembles the notification: a customer name, an order reference, a date, or a meaningful quantity. Check that every placeholder has a defined source and that numeric, boolean, date, and structured values match their declarations.
+
+<Image
+  src="/images/templates/dokaai-templates-sms-editor.png"
+  alt="SMS preview displaying Hi Alex, your order is confirmed, using the name value supplied in the personalization panel."
+  caption="A sample preview lets you check the substituted value before saving."
+  width={2800}
+  height={1800}
+  sizes="(max-width: 768px) 100vw, 795px"
+  figureClassName="mx-auto w-full max-w-[794.88px]"
+/>
+
+For computed values, use [formula preview](/features/computed-formulas/formula-preview-and-validation) and verify the expected result at important boundaries. Also inspect empty inputs, long text, and any links included in the message.
+
+## 2. Save and resolve validation errors
+
+| Problem | What to check |
+| --- | --- |
+| Unknown or invalid variable | Select the source field and use its exact placeholder; check the variable definition. |
+| Structured value rejected | Object and array template variables are supported for email; other channels require scalar values. |
+| Variable incompatible with the handler | Remove request-dependent variables from scheduled handlers, and dynamic variables from saved-audience handlers. |
+| Formula rejected | Check supported inputs, references, and calculation dependencies. |
+| Marketing email cannot publish | Include the **Unsubscribe URL** system variable. |
+| WhatsApp cannot publish | Inspect the provider template's approval state and reported validation feedback. |
+
+## 3. Test the complete notification
+
+Publish the template, validate the handler, and [trigger a test](/features/trigger-notification/test-and-live-sends) to recipients you control. Inspect the actual message for substituted values, formatting, and links. Review [channel results](/features/events/execution-and-channel-results) if it is missing or incomplete.
+
+Repeat for every channel the handler will use. Successful template validation does not confirm a provider will accept every recipient or deliver the message.

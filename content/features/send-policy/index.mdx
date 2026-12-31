@@ -1,5 +1,39 @@
 ---
-title: "Overview"
+title: "Send Policy"
+description: "Configure notification quiet hours, review effective channel policies, and understand delayed or dropped routes."
 ---
 
-Hello world.
+Send policy defines quiet hours and policy settings for each notification type and channel in an organization. DokaAI evaluates applicable timing rules before routing a notification onward, so a valid trigger can result in an immediate route, a delay, or a drop.
+
+## 1. Choose the notification type and channel
+
+Identify whether the message is **Transactional**, **Service**, or **Marketing**, then review the [effective policy](/api-reference/send-policy/get-send-policy-by-channel-and-notification-type) for each channel it uses. A policy can come from system defaults or include an organization override.
+
+Do not assume an unset organization policy means unrestricted sending. System defaults provide the effective policy before you save an override.
+
+## 2. Set the quiet-hours window
+
+Do Not Disturb (DND) defines a window in which a route should wait or be dropped. Configure its start, end, fallback time zone, and action. For example, 22:00–07:00 spans midnight. The valid recipient time zone takes precedence over the policy's fallback time zone.
+
+<Image
+  src="/images/send-policy/dokaai-send-policy-marketing-quiet-hours.png"
+  alt="Marketing quiet-hours controls for From, To, Action during DND, and Timezone."
+  width={2088}
+  height={370}
+  sizes="(max-width: 736px) 100vw, 736px"
+  figureClassName="mx-auto w-full max-w-[736px]"
+/>
+
+Follow [configuration](/features/send-policy/configuration) for field rules and validation. DND enablement and permission to use exceptions come from the system policy.
+
+## 3. Check additional restrictions
+
+Marketing routes also use applicable country rules. An organization window does not remove those restrictions. See [Marketing policy behavior](/features/send-policy/marketing-compliance) and [country examples](/features/send-policy/country-examples).
+
+Transactional and Service messages can use a configured, channel-specific [subtype exception](/features/send-policy/dnd-exceptions) when the system allows it. Their category alone does not bypass DND.
+
+## 4. Test a new event
+
+Connect the handler's type and optional subtype, then trigger a small test inside and outside the quiet-hours window. Inspect its [event results](/features/events) to distinguish delay, drop, and provider failure. Policy edits apply to new event snapshots; they do not rewrite an existing event's saved policy.
+
+Continue with [using send policy in a handler](/features/send-policy/handler-configuration).

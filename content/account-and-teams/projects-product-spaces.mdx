@@ -1,5 +1,21 @@
 ---
 title: "Projects & Product Spaces"
+description: "Create a project, associate the correct product space, and check settings before switching a live project."
 ---
 
-Hello world.
+Use projects to organize who manages notification workflows and where those workflows run. Use product spaces to organize the customer-facing preference categories those workflows use.
+
+## Set up a new project
+
+1. Select the organization that should own the project, then [create the project](/onboarding/project-creation). Use a name that identifies its purpose or environment, such as `Storefront staging`.
+2. Add the people who need access and verify their project roles. See [Invite Members](/account-and-teams/members-and-roles).
+3. Create or reuse the space for the customer-facing product. In **Project configuration**, confirm the selected **Product space** and its code. See [Create and associate a product space](/onboarding/product-spaces).
+4. Confirm the organization has subscribed to Nudge, [enable it in the project](/onboarding/enable-service), and run the [Quickstart](/) test.
+
+## Change a product space on an existing project
+
+1. Review which handlers use customer preference groups or topics. Confirm the destination space has the appropriate categories and channels.
+2. Under **Product space** in the project configuration, select **Change** and verify the new assignment.
+3. Reopen the affected handlers. Dokaai resets incompatible preference settings. Configure them for the new space and verify the choices with controlled test recipients. If your application uses customer authentication for the project, review its product space code as part of the change.
+
+Check the new event results before resuming live sends. See [Product Spaces](/core-concepts/product-spaces) for when projects should share a space.

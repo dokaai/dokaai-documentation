@@ -1,5 +1,35 @@
 ---
-title: "Recipients"
+title: "Handler Recipients"
+description: "Choose payload recipients, a cohort, or a target audience list and keep the selection compatible with the handler's execution mode."
 ---
 
-Hello world.
+Recipient configuration tells the handler where to find its audience. Confirm the customer pool before selecting an audience so that customer attributes and contact details come from the intended records.
+
+## Choose a source
+
+| Source | Use it when | Required input |
+| --- | --- | --- |
+| Payload-based | Your application knows the recipients for each real-time event. | Recipient identifiers or contact details in the trigger request. |
+| Cohort | Customers should match saved attribute rules. | A cohort in the handler's customer pool. |
+| Target audience list | You have prepared a named audience. | A target list assigned to the handler's customer pool. |
+
+Preview a [cohort](/features/customer-pool/cohorts) or inspect the [target list](/features/customer-pool/target-audience-lists) before selecting it. Scheduled handlers require a cohort or target audience list.
+
+<Image
+  src="/images/notification-handler/dokaai-notification-handler-recipients.png"
+  alt="Recipient selection with At send time, Target audience list, and Cohort options, showing Test List as the selected audience."
+  width={1268}
+  height={744}
+  sizes="(max-width: 600px) 100vw, 600px"
+  figureClassName="mx-auto w-full max-w-[600px]"
+/>
+
+## Save and verify
+
+Save the source and verify it on the handler. For payload-based sends, test with a recipient you control. A recipient can identify a stored customer with `uniqueCustomerId`, or provide contact details such as `emailId` or `phoneNumber`. Use the [trigger payload guide](/features/trigger-notification/payload-and-overrides) for the complete request rules.
+
+Selecting an audience does not guarantee that every member receives a message. Contact availability, customer preferences, send policy, and provider results affect the outcome. Inspect the event after a test.
+
+## Changing the source
+
+Review template variables before moving from payload recipients to a cohort or list. Dynamic variables depend on per-recipient trigger data and are not supported for a saved criteria source. Scheduled handlers also cannot use request-wide template variables. Replace those inputs with suitable stored customer attributes before saving the change.

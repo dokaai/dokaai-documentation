@@ -1,6 +1,61 @@
 ---
-title: "Payload and Overrides"
-description: "Explore trigger request data, channel selection, recipient inputs, and template values supplied for an individual notification run."
+title: "Trigger Payload and Overrides"
+description: "Choose recipient inputs and supply shared, per-recipient, and channel-specific values for one handler execution."
 ---
 
-Hello world.
+The trigger request describes one execution. Keep reusable content and delivery configuration on the handler, and supply event-specific values in the request.
+
+## Choose one request shape
+
+- Send `mode` alone, optionally with `idempotencyKey`, to use the handler's saved audience and configuration.
+- Send `mode` with a nonempty `recipients` array for an explicit audience.
+- Send `mode` with `recipientCriteria` containing either `cohortId` or `targetListId` for a saved audience override.
+
+Do not include both `recipients` and `recipientCriteria`. A cohort or target list must belong to the handler's customer pool and project. Payload-based handlers need explicit recipients to identify their audience.
+
+<Image
+  src="/images/trigger-notification/dokaai-test-handler-json-payload.png"
+  alt="Edit as JSON in Test Handler showing test mode, Email and SMS channels, templateData, and a targetListId recipient criterion."
+  caption="JSON setup for a test using a saved target audience list."
+  width={1680}
+  height={1300}
+  sizes="(max-width: 736px) 100vw, 736px"
+  figureClassName="mx-auto w-full max-w-[736px]"
+/>
+
+## Supply recipient information
+
+Each explicit recipient needs a nonblank `uniqueCustomerId`, `emailId`, `phoneNumber`, or a supported `pushContactPoints` entry. A customer identifier alone is accepted, but the eventual channel still needs usable contact details.
+
+Use `pushContactPoints` for push delivery, with one provider and one token per entry. Do not combine several tokens into one comma-delimited token. See the [trigger API schema](/api-reference/notification-handlers/trigger-notification-handler) for provider values and optional fields.
+
+## Add execution overrides
+
+Include these fields with the recipients or criteria request shape:
+
+| Field | Purpose |
+| --- | --- |
+| `templateData` | Shared values for declared template variables. |
+| `templateDataByChannel` | Shared values that differ by channel. |
+| Recipient fields | Per-recipient personalization values. |
+| Recipient `dynamicDataByChannel` | Per-recipient values that differ by channel. |
+| `enabledOnlyChannels` | Limit execution to selected configured channels. |
+| `channelOverrides` | Supported email or SMS sender/provider options. |
+| `metadata` | Event name, tags, trace ID, or supported UTM data. |
+
+Channel-specific values override corresponding common values for that channel. Keep metadata free of credentials and sensitive customer content.
+
+## Example-1. One order update
+
+For a real-time email handler with a string template variable `order_reference`:
+
+```json
+{
+  "mode": "test",
+  "enabledOnlyChannels": ["email"],
+  "templateData": { "order_reference": "DEMO-1042" },
+  "recipients": [{ "emailId": "test-recipient@example.com" }]
+}
+```
+
+Replace the sample address with a destination you control. The template can render `DEMO-1042` for this execution. Validate the actual output and inspect the event before reusing the request for live sends.

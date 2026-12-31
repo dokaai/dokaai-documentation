@@ -1,5 +1,33 @@
 ---
 title: "Marketing Compliance"
+description: "Understand how Marketing notifications combine DND, configured country restrictions, contact opt-outs, and template requirements."
 ---
 
-Hello world.
+Marketing notifications combine effective DND with applicable country-profile restrictions. These are DokaAI's configured delivery controls; they do not establish that a campaign meets every requirement applicable to your business.
+
+## 1. Classify and prepare the message
+
+Use the Marketing type for promotional content. Configure the intended channels and [customer preference categories](/features/customer-preferences), and use the contact details the recipient has chosen for that communication.
+
+For Marketing Email content updates, select **Unsubscribe URL** and insert a valid unsubscribe link in the template body. Test the [unsubscribe journey](/features/unsubscribe-flow) with an address you control. Group/topic preferences and contact opt-outs are separate checks.
+
+## 2. Provide recipient location
+
+Keep the recipient's country and valid IANA time zone current. Timing is evaluated in the recipient time zone when available, otherwise the effective policy's time zone, otherwise UTC.
+
+| Marketing channel | Country-profile selection |
+| --- | --- |
+| Email and SMS | A configured country profile when available; otherwise the default country profile. |
+| Push, WhatsApp, in-app, and chat | Applicable restrictions from a known country profile; no default country-profile fallback for missing or unsupported countries. |
+
+Country profiles can contain channel-specific quiet hours, blocked weekdays, and holiday rules. Profile-wide blocked days and holidays also affect other Marketing channels when that known profile applies. Effective DND still applies when no country restriction applies.
+
+## 3. Understand the final timing decision
+
+When no applicable rule blocks the route, it can proceed. When blocked, the effective DND action determines whether to delay or drop. With `delay`, the next slot must satisfy the applicable restrictions; with `drop`, the route is removed, including when the country rule is the only blocker.
+
+Changing organization quiet hours does not shorten a country-profile restriction. Marketing does not support subtype DND exceptions.
+
+## 4. Verify before widening the audience
+
+Check a test recipient's country, time zone, opt-out state, and event outcome. Use [country examples](/features/send-policy/country-examples) to distinguish a policy result from a provider delivery failure. Review your campaign requirements separately from these configured timing controls.

@@ -1,5 +1,35 @@
 ---
-title: "Basic Flow"
+title: "Use an Unsubscribe Link"
+description: "Verify the recipient's unsubscribe choices, confirmation, and email one-click scope."
 ---
 
-Hello world.
+Test unsubscribe with a dedicated recipient address before using a Marketing Email handler for a wider audience. Use the generated link from that recipient's message.
+
+## 1. Open the generated link
+
+The link carries signed authorization for the contact and message context. The preference page shows the product-space name, a masked address, and the choices available for that message. Merely loading the choices does not unsubscribe the recipient.
+
+Treat the complete URL as sensitive: anyone holding it may be able to change that contact's subscription. Do not include a real link in public screenshots, analytics events, or support logs.
+
+## 2. Choose the scope
+
+| Choice | Scope |
+| --- | --- |
+| Stop these emails | The originating handler. |
+| Stop all emails for the named topic | That topic, when present in the message context. |
+| Stop all emails for the named group | That group, when present in the message context. |
+| Stop all emails from the named product space | The broadest choice for that contact and channel in this product space. |
+
+Submit the chosen option and wait for confirmation. Already active choices are reported as already opted out. If the all-messages choice is already active, the choices response returns that broader restriction.
+
+## 3. Check email one-click behavior
+
+Marketing Email can also carry a one-click unsubscribe URL for an email provider to submit. This action uses the topic when the message has one, otherwise the group, otherwise the handler. It does not automatically select the product-space-wide option.
+
+The message link and an email provider's one-click control therefore serve different interactions. Test the message link even when your email client also shows its own unsubscribe button.
+
+## 4. Confirm the result
+
+Reload the choices to confirm the saved opt-out, then check a subsequent test event for suppression in the selected scope. If the link cannot be verified or its context is unavailable, display the failure and use your support process; do not report the opt-out as saved.
+
+See [notification controls](/features/unsubscribe-flow/notification-controls) for what the saved choice affects.

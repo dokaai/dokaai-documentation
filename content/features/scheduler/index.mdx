@@ -1,5 +1,41 @@
 ---
-title: "Overview"
+title: "Notification Scheduler"
+description: "Run a notification handler at a fixed time, on selected dates, or on a recurring schedule."
 ---
 
-Hello world.
+Schedules determine when a scheduled notification handler starts. Choose a single date, several dates, or a recurring rule, then verify the handler and its audience before making it live.
+
+## 1. Prepare the handler
+
+Use a [scheduled handler](/features/notification-handler/type) with recipients, enabled channels, provider integrations, and published templates. Scheduling starts the notification workflow; it does not bypass [customer preferences](/features/customer-preferences) or [send policy](/features/send-policy).
+
+## 2. Choose the timing
+
+| Schedule | Use it for |
+| --- | --- |
+| One-time | One future occurrence, such as a maintenance reminder. |
+| Multiple dates | Between 2 and 100 explicit occurrences, such as a short reminder sequence. |
+| Recurring | A repeating rule, such as a weekly account summary. |
+
+Configure the handler's schedule with the intended timezone. For fixed dates, review every date and time. For recurring rules, review the start date, end date when needed, and recurrence. See [fixed-date schedules](/features/scheduler/one-time-and-multiple-date-schedules) or [recurring schedules](/features/scheduler/recurring-schedules).
+
+<Image
+  src="/images/scheduler/dokaai-scheduler-one-time.png"
+  alt="Schedule configuration with time zone selection and One time, Multiple dates, and Recurring options above the date and time fields."
+  width={1072}
+  height={1024}
+  sizes="(max-width: 600px) 100vw, 600px"
+  figureClassName="mx-auto w-full max-w-[600px]"
+/>
+
+## 3. Save and activate
+
+Save the schedule and confirm the persisted settings. Make the handler live only when its content and audience are ready. Editing the schedule of a live scheduled handler changes its scheduled work, so review timing changes before saving.
+
+If saving reports an error, reopen the handler and verify the saved schedule before retrying. A failed update is not confirmation that the new timing is active.
+
+## 4. Check the first occurrence
+
+Review the handler's [events](/features/events) after the intended time. A scheduled occurrence starts processing; recipient policy, provider responses, and processing delays can affect when a message is actually delivered.
+
+Read [timezones and exclusions](/features/scheduler/timezones-and-exclusions) before using a schedule for date-sensitive notifications. Excluded dates currently cannot be relied on to suppress scheduled execution.

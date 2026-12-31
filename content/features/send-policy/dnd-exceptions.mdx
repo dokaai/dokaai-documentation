@@ -1,5 +1,39 @@
 ---
 title: "DND Exceptions"
+description: "Configure a channel-specific subtype exception for eligible Transactional or Service messages and verify its limits."
 ---
 
-Hello world.
+A DND exception allows an eligible Transactional or Service subtype to pass a channel's quiet-hours check. It is useful for a narrowly defined urgent message, such as a login code, when the system policy permits that exception.
+
+## 1. Define the subtype
+
+Create a subtype under the intended notification type using [Create Subtype](/api-reference/send-policy/create-subtype), or reuse an existing subtype from [Get All Subtypes](/api-reference/send-policy/get-all-subtypes). Keep its purpose clear enough to distinguish urgent messages from routine updates.
+
+Marketing messages are not eligible for a DND exception. Selecting Transactional or Service alone also does not create an exception.
+
+## 2. Configure the channel's exception
+
+Read the [effective policy](/api-reference/send-policy/get-send-policy-by-channel-and-notification-type) and check `allowCriticalDNDBypass`. Where permitted, include the chosen subtype in that channel's configured DND exception IDs. The subtype must belong to the same organization and parent notification type.
+
+<Image
+  src="/images/send-policy/dokaai-send-policy-dnd-exception-form.png"
+  alt="DND exception form with Name, Description, and optional channels allowed to bypass DND."
+  width={2004}
+  height={360}
+  sizes="(max-width: 736px) 100vw, 736px"
+  figureClassName="mx-auto w-full max-w-[736px]"
+/>
+
+The system controls whether bypass is allowed. Adding an arbitrary ID or changing the handler's display name does not enable it.
+
+## 3. Assign the subtype to the handler
+
+Set the handler to the matching notification type and subtype. At routing time, the subtype must match an allowed exception for the actual channel.
+
+For example, a login-code subtype listed for Email can bypass Email DND. If the same handler also uses SMS and that subtype is not listed for SMS, the SMS route still follows its DND rule.
+
+## 4. Test the boundary
+
+Create a new test event during quiet hours. Check the matching channel and a channel without the exception, then check a handler without the subtype. Only the matching eligible channel should bypass DND.
+
+An exception affects DND only. It does not turn customer preferences on, remove an unsubscribe, supply missing contact details, or guarantee provider delivery. Keep [customer preferences](/features/customer-preferences) and [unsubscribe controls](/features/unsubscribe-flow/notification-controls) configured for the message's purpose.

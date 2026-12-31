@@ -1,5 +1,88 @@
 ---
-title: "Overview"
+title: "Customer Attributes"
+description: "Define customer fields for your pool, add values to customer records, and use them to select notification audiences."
 ---
 
-Hello world.
+Customer attributes describe the people in a customer pool: their identity, contact details, and information specific to your business. Define custom fields once for the pool, then give each customer the values you need for audience selection.
+
+## 1. Open the pool's attributes
+
+In your project, open **Customers → Customer Pool** under **Nudge Service**. Select the intended pool, then open **Custom Attribute**. You need permission to manage that pool's attribute definitions; permission to edit customer records alone may not be sufficient for a shared pool.
+
+<Image
+  src="/images/customer-pool/dokaai-customer-pool-navigation.png"
+  alt="Customers navigation with Customer Pool selected."
+  width={472}
+  height={448}
+  loading="eager"
+  sizes="(max-width: 236px) 100vw, 236px"
+  figureClassName="mx-auto w-full max-w-[236px]"
+/>
+
+## 2. Choose an existing field or define your own
+
+Use app attributes for built-in information such as customer ID, email, and phone number. Add a custom attribute for business information that does not already have a field.
+
+In **Customer attribute and properties**, open **Add attribute** and choose how to create your fields:
+
+- **Single field** creates one custom attribute. Follow [create and edit attributes](/features/customer-attributes/create-and-edit-attributes) to define it.
+- **Bulk add fields** creates several custom attributes at once. See [bulk attribute preparation](/features/customer-attributes/bulk-attribute-preparation) for reviewing names and types.
+
+If the pool has no custom fields yet, you can also use **Add first custom field** or **Bulk add fields** directly from the empty state.
+
+A custom definition has a field name, display name, type, and optional description. Choose the name and type carefully: they cannot be changed after creation. See [app and custom attributes](/features/customer-attributes/app-and-custom-attributes) for the supported types.
+
+## 3. Save the definition and add customer values
+
+Create the definition, resolve any validation errors, and check that it appears in the intended pool. Follow [create and edit attributes](/features/customer-attributes/create-and-edit-attributes) for naming rules and editable details.
+
+Then add or update customers in that pool. In the customer input form, expand **Custom Properties/Attribute** to enter values. For CSV uploads, use the defined field names as column headers and check the import result in **Job Status**.
+
+<Image
+  src="/images/customer-pool/dokaai-customer-pool-add-customer.png"
+  alt="Add Customer form with basic profile fields and the Custom Properties/Attribute section to expand for custom values."
+  width={1680}
+  height={1724}
+  sizes="(max-width: 600px) 100vw, 600px"
+  figureClassName="mx-auto w-full max-w-[600px]"
+/>
+
+Creating an attribute defines a field; it does not fill that field for existing customers. See [add and manage customers](/features/customer-pool/pools) for entering and checking values.
+
+## 4. Use the values to select customers
+
+Use the pool's attributes in a [cohort query](/features/customer-pool/cohorts), preview matching customers, and save the rules. Keep values current in your application, especially values that change over time. A stored number of days does not count down automatically.
+
+<Image
+  src="/images/customer-pool/dokaai-customer-pool-query-builder.png"
+  alt="Cohort query builder with AND, Add Rule, Add Group, and a Name contains condition."
+  width={1380}
+  height={222}
+  sizes="(max-width: 690px) 100vw, 690px"
+  figureClassName="mx-auto w-full max-w-[690px]"
+/>
+
+## Main guides
+
+<div className="grid gap-4 sm:grid-cols-2">
+  <Card
+    title="App and custom attributes"
+    description="Choose the right field and data type for your customer information."
+    href="/features/customer-attributes/app-and-custom-attributes"
+  />
+  <Card
+    title="Create and edit attributes"
+    description="Define a custom field, check naming rules, and update its display details."
+    href="/features/customer-attributes/create-and-edit-attributes"
+  />
+  <Card
+    title="Bulk attribute preparation"
+    description="Start with Bulk add fields and review field names, types, and mappings."
+    href="/features/customer-attributes/bulk-attribute-preparation"
+  />
+  <Card
+    title="Worked examples"
+    description="Use membership tiers and onboarding progress to select customers."
+    href="/features/customer-attributes/examples"
+  />
+</div>

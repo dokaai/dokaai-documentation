@@ -1,6 +1,24 @@
 ---
-title: "Formula Preview and Validation"
-description: "Review formula naming, field references, validation feedback, and preview results using sample input values."
+title: "Preview and troubleshoot"
+description: "Check sample results and resolve formula validation or recipient-data problems."
 ---
 
-Hello world.
+Preview with typical values, exact decision thresholds, and missing inputs. Compare each result with the intended outcome. Zero is a known value; a missing input is not automatically zero.
+
+## Fix a validation problem
+
+| Problem | Action |
+| --- | --- |
+| Invalid or duplicate name | Use a unique name with lowercase letters and single underscores. Avoid reserved words and selected-field names. |
+| Unknown field | Select the field and reinsert its exact reference from the editor. |
+| Invalid expression | Check operators, parentheses, and function arguments. |
+| Incompatible type | Check source types; use individual values rather than objects or lists. |
+| Circular reference | Remove the dependency that leads back to the same formula. |
+
+## Preview passes but the message is wrong
+
+Check the affected recipient’s inputs in the correct channel template, including fields used by dependent formulas. Reproduce those values in preview, then [verify the complete message](/features/computed-formulas/use-formulas-in-templates).
+
+An unresolved computed value can appear as `NA` on non-WhatsApp channels. A calculation failure on WhatsApp can skip the affected recipient’s message.
+
+See the separate [examples and expected results](/features/computed-formulas/examples).

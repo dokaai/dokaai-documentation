@@ -1,5 +1,30 @@
 ---
-title: "Country Compliance Examples"
+title: "Country Policy Examples"
+description: "Work through configured Marketing quiet hours, country fallbacks, and recipient time zones with expected routing outcomes."
 ---
 
-Hello world.
+These examples describe DokaAI's configured country profiles, not a statement of local law. Assume a Marketing route with a valid contact, no blocking preference or opt-out, and the stated effective DND policy. A next allowed time means the route becomes eligible; queue and provider processing still follow.
+
+## Example-1. India Marketing Email after quiet hours begin
+
+**Inputs:** Country `IN`, recipient time zone `Asia/Kolkata`, local time 21:30. Organization DND is 22:00–07:00 with action `delay`.
+
+The configured India profile blocks Marketing Email and SMS from 21:00 to 09:00. Although the organization DND has not begun at 21:30, the country profile blocks this route. The next eligible time is 09:00 the next day.
+
+At 09:00, both windows are open. Widening organization DND to end at 10:00 would move eligibility to 10:00 instead. An organization override cannot make the route eligible before the country window ends.
+
+## Example-2. Missing country for Marketing Email
+
+**Inputs:** No supported country, recipient time zone `Europe/London`, local time 22:30. Effective DND is 22:00–07:00 with action `delay`.
+
+Email uses the default country profile, whose configured quiet hours are 21:00–08:00. Both restrictions block at 22:30, so the next eligible local time is 08:00. The corresponding default SMS window is 20:00–08:00.
+
+If the recipient time zone is missing, the effective policy's time zone is used; UTC is the final fallback. Supply an IANA time zone to avoid relying on a fallback clock.
+
+## Example-3. A configured blocked weekday
+
+**Inputs:** Country `FR`, recipient time zone `Europe/Paris`, Marketing Email on Sunday at 12:00. Effective DND is 22:00–07:00 with action `delay`.
+
+The configured France profile blocks Sundays and enables holiday checks, in addition to its 20:00–08:00 Email/SMS quiet hours. This route cannot proceed on Sunday. If Monday is not a blocked holiday, its next eligible time is Monday at 08:00; otherwise the next permitted day is used.
+
+For any of these blocked examples, changing the effective action to `drop` stops the route instead of scheduling delayed replay. See [Marketing policy behavior](/features/send-policy/marketing-compliance) and [configuration](/features/send-policy/configuration).
