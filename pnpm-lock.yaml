@@ -1,8 +1,8 @@
 lockfileVersion: '9.0'
 
 settings:
-autoInstallPeers: true
-excludeLinksFromLockfile: false
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
 
 importers:
 
@@ -3700,6 +3700,10 @@ packages:
 
   zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
+
+autoInstallPeers: true
+
+excludeLinksFromLockfile: false
 
 snapshots:
 
