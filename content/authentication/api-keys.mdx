@@ -1,5 +1,25 @@
 ---
 title: "API Keys"
+description: "Authenticate server-to-server calls with Dokaai client credentials and verify or rotate the credential pair."
 ---
 
-Hello world.
+Use a client key and secret when your backend calls a Dokaai API that accepts client credentials. Create the pair in the organization that owns the resources your application will access.
+
+## Create and store your credentials
+
+Follow [API keys (for developers)](/onboarding/api-keys) to create a named key. Save both values when they appear. Dokaai shows the full secret once. Load it from your server's secret manager and keep it out of client applications, source control, and logs. [OWASP secrets management guidance](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)
+
+## Authenticate and verify a request
+
+Send both headers over HTTPS from your backend:
+
+```http
+x-client-key: <client-key>
+x-client-secret: <client-secret>
+```
+
+Use [Get Current Client Secret](/api-reference/client-secrets/get-current-client-secret) to confirm the credential pair can authenticate. The response provides key metadata without revealing the secret. For a send integration, check that the target project belongs to the same organization. [Trigger Notification Handler API](/api-reference/notification-handlers/trigger-notification-handler)
+
+## Rotate or revoke a key
+
+For a planned rotation, create a replacement, deploy it to the services using the old pair, verify a request, then revoke the old key. Revoke an exposed key immediately and update affected services. If a request is rejected, check that both headers are present, the values are from the same active pair, and the request uses the intended organization and project.

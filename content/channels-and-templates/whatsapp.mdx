@@ -1,5 +1,17 @@
 ---
 title: "WhatsApp"
+description: "Connect a WhatsApp sender, prepare a provider-approved template, and test the Nudge channel."
 ---
 
-Hello world.
+Use the WhatsApp channel in Nudge to send template messages through your WhatsApp Business provider. The integration is in beta. Have an approved sender and a test recipient eligible to receive messages from it. [WhatsApp integration guide](/integration/providers/whatsApp)
+
+## Prepare the provider template
+
+1. Install the WhatsApp integration in your organization, then select it on the handler's **WhatsApp** channel.
+2. Prepare the template with the name, language, body, and provider category that match the message. For example, use an appropriate **Utility** template for an order status update. Add supported headers, footers, or buttons only where needed. [WhatsApp template requirements](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview)
+3. Submit or sync the template through the provider workflow supported by your integration. Check the template status and language against the sender account. If approval is pending, wait for the provider decision. If it is rejected, resolve the provider's feedback before continuing.
+4. Map any template parameters to the values your handler can supply. Publish the channel template in Dokaai once its provider requirements are met, then validate the handler.
+
+## Verify a test message
+
+Trigger a test to a number you control, including its country calling code. Confirm the template language, substituted values, and buttons in WhatsApp. If delivery fails, compare the WhatsApp event result with the provider status. Check sender approval, the recipient number, and the template name, language, and parameters before retrying.

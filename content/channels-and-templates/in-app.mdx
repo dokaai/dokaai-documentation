@@ -1,5 +1,17 @@
 ---
 title: "In-App"
+description: "Publish an in-app notification template and verify it in the signed-in customer's Nudge inbox."
 ---
 
-Hello world.
+Use the In-App channel to show a message inside your application, such as a reminder in the customer's inbox. The handler targets a customer by **Unique Customer ID**, and the app reads notifications for the authenticated customer.
+
+## Configure the channel and template
+
+1. In the organization's notification provider settings, install the built-in **Dokaai In-App** integration. Use it on the handler's **In-App** channel. [Dokaai In-App integration](/features/notification-provider-integration/dokaai-in-app)
+2. Confirm the project's product space matches the one your app uses for [customer authentication](/authentication/customer-auth-keys).
+3. Create the in-app template with a title and body. Add a subtitle, image, or navigation action if the message needs it. For example, an order update can link to the order details in your app. Check how your app displays the optional fields.
+4. Save and publish the template, then validate the handler.
+
+## Verify the customer's inbox
+
+Trigger a test using an active customer's **Unique Customer ID**. Open your app as that customer and check the title, body, and any action. If the app does not show the item, check the In-App event result and use [Get Customer In-App Notifications](/api-reference/in-app-notifications/get-customer-in-app-notifications) with the same customer context. Confirm the customer ID and product space match on both sides.

@@ -1,5 +1,25 @@
 ---
 title: "SMS"
+description: "Connect an SMS sender, preview personalized message text, and verify delivery to a test number."
 ---
 
-Hello world.
+Use the SMS channel in Nudge for short text messages. Have an SMS provider integration with a sender approved for your destination and a phone number you control in international format, including `+` and the country calling code. [Twilio setup example](/integration/providers/twilio)
+
+## Write and preview the message
+
+1. Add **SMS** to the notification handler and select the SMS integration.
+2. Create a template and write the **Message body**. To personalize it, choose an attribute in **Personalization** and insert its placeholder. For example, a message with `{{name}}` displays `Alex` when you supply that preview value.
+3. Preview with representative values and check the final text, including links and long substitutions. Save and publish the template, then validate the handler.
+
+<Image
+  src="/images/templates/dokaai-templates-sms-editor.png"
+  alt="SMS template editor showing the name placeholder in the message body and Alex substituted in the phone preview."
+  width={2800}
+  height={1800}
+  sizes="(max-width: 768px) 100vw, 795px"
+  figureClassName="mx-auto w-full max-w-[794.88px]"
+/>
+
+## Send a test SMS
+
+Trigger a test to the number you control and confirm the sender and message text on the phone. If delivery fails, check the SMS event result and the provider's messaging log for number format, sender, or destination restrictions. If the route was skipped or delayed, check the recorded preference or send-policy reason. [Notification Lifecycle and Events](/core-concepts/notification-lifecycle-and-events)

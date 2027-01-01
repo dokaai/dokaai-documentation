@@ -1,5 +1,27 @@
 ---
 title: "Push"
+description: "Connect a push provider, use a current device registration, and verify a Nudge push template on a test device."
 ---
 
-Hello world.
+Use the Push channel for device notifications. Start with an app configured for push, a supported push provider, and a test device that can receive notifications.
+
+## Connect a provider and test device
+
+In the organization's notification provider settings, select **Push** and choose the available provider your application uses. Install its integration and test with a current registration token from that app. For Firebase, use a token associated with the same Firebase project as the integration. [Firebase Cloud Messaging setup](/integration/providers/firebaseCloudMessaging)
+
+<Image
+  src="/images/notification-provider-integration/dokaai-provider-directory-push.png"
+  alt="Select a provider dialog with the Push tab open and Firebase Cloud Messaging and Expo among the displayed options."
+  width={1200}
+  height={1100}
+  sizes="(max-width: 600px) 100vw, 600px"
+  figureClassName="mx-auto w-full max-w-[600px]"
+/>
+
+## Publish and test a push template
+
+1. Add **Push** to the notification handler and select the installed integration. Use a customer with a current push contact point for that provider, or supply the contact point in a supported real-time trigger request.
+2. Enter a concise title and body. If the message opens a specific screen, configure the supported navigation action and test it in the app.
+3. Save and publish the template, validate the handler, and send a controlled test. Check that the notification displays and any tap action opens the intended screen.
+
+If it does not appear, check the Push result in the [event](/core-concepts/notification-lifecycle-and-events). Confirm the app's notification permission, the provider and app environment, and the device registration. Update expired or replaced registrations before retrying. [Firebase registration management](https://firebase.google.com/docs/cloud-messaging/manage-tokens)
