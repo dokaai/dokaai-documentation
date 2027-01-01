@@ -1,5 +1,17 @@
 ---
 title: "Email"
+description: "Connect an email sender, publish a Nudge email template, and verify a test message."
 ---
 
-Hello world.
+Use the Email channel in Nudge for messages that need a subject, a formatted body, or links, such as an order confirmation. Have a supported email provider, a sender verified by that provider, and a test mailbox you control.
+
+## Set up the sender and template
+
+1. Install and test the [provider integration](/onboarding/provider-integration) in your organization. Add **Email** to the notification handler and select that integration. Confirm the intended From address and sender name.
+2. Create the email template with a subject and body. If the message uses personalization, insert the [template variables](/features/templates/variables-and-data-mapping) and preview them with sample values. For example, enter an order reference and check it appears in the subject and body.
+3. For a Marketing handler, select the **Unsubscribe URL** system variable and use it in the email's unsubscribe link. Check that the rendered email includes the link. [Unsubscribe flow](/features/unsubscribe-flow)
+4. Save and publish the template, then validate the handler. To replace an active template, follow [Template Publishing and Updates](/features/templates/publishing-and-updates).
+
+## Send a test email
+
+Trigger the handler in test mode to a mailbox you control. Check the sender, subject, content, and links in the received email. If it is missing, inspect the Email result in the [event](/core-concepts/notification-lifecycle-and-events), then check the provider's activity log and mailbox filters.

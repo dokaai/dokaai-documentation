@@ -1,5 +1,18 @@
 ---
 title: "Overview"
+description: "Choose the right way to authenticate a team member, backend application, or customer in Dokaai."
 ---
 
-Hello world.
+Dokaai supports authentication for people who use the dashboard, applications that call Dokaai APIs, and signed-in customers who access their own data. Start with the identity making the request.
+
+## Choose an authentication method
+
+| Who is making the request | Use | Example |
+| --- | --- | --- |
+| A team member | [Application Login](/authentication/application-login) | Sign in to manage an organization or configure a project. |
+| Your application backend | [API Keys](/authentication/api-keys) | Authenticate with a client key and secret to look up a Nudge handler or trigger it. |
+| A customer signed in to your app | [Customer Auth Keys](/authentication/customer-auth-keys) | Use a customer bearer token to read that customer's Nudge inbox or preferences. |
+
+Dashboard access follows organization and project roles. Client credentials identify a backend in an organization. A customer token identifies one customer in a workspace and product space.
+
+Check each endpoint's authentication requirements when building an integration. [API reference authentication](/api-reference/authentication)

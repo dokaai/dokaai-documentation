@@ -1,5 +1,31 @@
 ---
 title: "Customer Auth Keys"
+description: "Create a product-space signing key and issue short-lived tokens for customer-scoped Nudge APIs."
 ---
 
-Hello world.
+A customer auth key lets your backend issue a signed token after a customer logs in to your application. The token gives that customer access to their own Nudge inbox or preferences within the intended product space.
+
+## Create the signing key
+
+1. Confirm the project's [product space](/core-concepts/product-spaces) and your customer's **Unique Customer ID**. The customer must be active in the organization.
+2. Create the signing key for that product space using [Create Customer Sign-In Key](/api-reference/customer-auth-keys/create-customer-sign-in-key).
+3. Store the returned private key in your backend's secret manager as soon as it is shown. Save the signing key ID, workspace ID, and product space code for signing requests. Keep the private key on the server.
+
+## Issue and test a customer token
+
+After verifying the customer's session, derive the customer ID from that session and sign a short-lived JSON Web Token (JWT) on your backend. Use the `RS256` algorithm and set these fields.
+
+| Field | Value |
+| --- | --- |
+| Header `kid` | The returned signing key ID. |
+| Claim `type` | `customer` |
+| Claim `sub` | The signed-in customer's **Unique Customer ID**. |
+| Claim `workspace_id` | The workspace ID returned with the key. |
+| Claim `product_space_code` | The product space code returned with the key. |
+| Claim `exp` | A short expiration, such as 15 minutes after issuing the token. |
+
+Send the token as `Authorization: Bearer <token>` over HTTPS. Keep tokens out of URLs and logs. Verify with [Get Customer In-App Notifications](/api-reference/in-app-notifications/get-customer-in-app-notifications) for a test customer. If the request is rejected, check the key ID, workspace, product space, customer ID, and expiration. [Signing example](/api-reference/authentication#typescript-example)
+
+## Rotate the signing key
+
+Each product space has one active signing key. Rotation deactivates the previous key as it creates the replacement. Update your backend signer with the new private key and signing key ID, then have the application obtain fresh tokens. Requests made with tokens signed by the old key will fail authentication. Use [Get Active Customer Sign-In Keys](/api-reference/customer-auth-keys/get-active-customer-sign-in-keys) to verify the active key.
